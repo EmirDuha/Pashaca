@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paşaca: cümleni Paşa ağzına çevir</title>
+  <meta name="description" content="Günlük Türkçe cümleni yaz, Osmanlı havasında resmî bir üslupla okunsun.">
+  <meta property="og:title" content="Paşaca">
+  <meta property="og:description" content="Günlük Türkçe cümleni yaz, Osmanlı havasında resmî bir üslupla okunsun.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1d3b34">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='12' ry='15' fill='%23962a1f'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23f1e8d2'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Paşaca</h1>
+    <p>Cümleni yaz, Paşa ağzıyla okunsun.</p>
+  </header>
+
+  <main>
+    <div class="desk">
+      <section class="slip">
+        <label for="input">Senin cümlen</label>
+        <textarea id="input" rows="3" maxlength="600" spellcheck="false" placeholder="Çok yorgunum, eve gitmek istiyorum"></textarea>
+        <button type="button" id="clear" class="quiet" hidden>Temizle</button>
+      </section>
+
+      <section class="deed" aria-labelledby="deed-title">
+        <div class="ruled">
+          <h2 id="deed-title">Paşa’nın kaleminden</h2>
+          <output id="output" for="input" data-empty="Gayet bîtâbım, hâneye azîmet etmek isterim"></output>
+          <span class="seal" aria-hidden="true">Paşaca</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="copy" class="primary" disabled>Kopyala</button>
+      <button type="button" id="card" disabled>Kartı indir</button>
+      <button type="button" id="share" disabled>Linki paylaş</button>
+    </div>
+    <p id="status" role="status"></p>
+
+    <section class="examples">
+      <h2>Hazır cümleler</h2>
+      <ul id="examples"></ul>
+    </section>
+  </main>
+
+  <footer>Gerçek Osmanlı Türkçesi değildir, eğlence içindir. Yazdıkların hiçbir sunucuya gönderilmez.</footer>
+
+  <noscript>Paşaca’nın çalışması için tarayıcında JavaScript açık olmalı.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
