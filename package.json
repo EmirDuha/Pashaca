@@ -1,0 +1,9 @@
+{
+  "name": "osmtr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/engine.test.js",
+    "try": "node test/try.js"
+  }
+}
