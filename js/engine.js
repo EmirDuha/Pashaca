@@ -7,6 +7,7 @@ const buyuk = (s) => s.toLocaleUpperCase('tr');
 const PARCA = /(https?:\/\/\S+|www\.\S+|[^\s@]+@[^\s@]+\.[^\s@]+|[@#][\p{L}\p{N}_.]+)|(\p{L}[\p{L}\p{M}]*(?:['’]\p{L}+)?)|([\s\S])/gu;
 const NOKTA = /[.,!?;:…\n()"“”]/;
 const PEKISTIREN = new Set(['çok', 'en', 'daha', 'bu', 'o', 'da', 'de', 'gerçekten', 'biraz']);
+const SAYI = new Set('bir iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli altmış yetmiş seksen doksan yüz bin milyon milyar buçuk yarım'.split(' '));
 const BAGLAC = new Set(['ve', 'ama', 'fakat', 'çünkü', 'ancak', 'veya']);
 const FIIL_GORUNUMU = /(yor|[dt][ıiuü]|m[ıiuü]ş|[ae]c[ae][kğ]|m[ae]l[ıi]|m[ae]z)(\p{L}{0,4})$/u;
 const TAMLAYAN = /[ıiuü]n$/;
@@ -17,6 +18,26 @@ const TAMLAYAN_DEGIL = new Set(['bugün', 'gün', 'uzun', 'bütün', 'düğün',
 const NESNE = new Set(['beni', 'seni', 'onu', 'bizi', 'sizi', 'onları', 'bunu', 'şunu', 'kimi', 'neyi']);
 
 const tamlayanGibi = (k) => TAMLAYAN.test(k) && !TAMLAYAN_DEGIL.has(k);
+
+/** Konuşma dili yazımının olası düzgün hâlleri: okuyum → okuyayım, gelcem → geleceğim, yapıyom → yapıyorum */
+function konusmaDili(k) {
+  const y = k.match(/^(.+[ıiuü]yo)(m|n|z|sun|sunuz|lar|)$/);
+  if (y) return [y[1] + { m: 'rum', n: 'rsun', z: 'ruz', sun: 'rsun', sunuz: 'rsunuz', lar: 'rlar', '': 'r' }[y[2]]];
+  const g = k.match(/^(.+?)c([ae])(m|z|n|k.*)$/);
+  const i = k.match(/^(.+?)y[ıiuü]m$/);
+  if (!g && !i) return [];
+  const govde = (g ?? i)[1];
+  const son = (a, dar) => (i ? `y${dar}m` : `c${a}${{ m: `ğ${dar}m`, z: `ğ${dar}z`, n: `ks${dar}n` }[g[3]] ?? g[3]}`);
+  const adaylar = [];
+  for (const kok of [govde, govde.replace(/[aeıiuü]$/, ''), govde.replace(/t$/, 'd')]) {
+    for (const [a, dar] of [['a', 'ı'], ['e', 'i']]) {
+      adaylar.push(kok + a + son(a, dar), `${kok}y${a}${son(a, dar)}`);
+      // başl-ıcam → başlayacağım; kısa parçada (sı-cak) yanlış fiil bulmasın
+      if (kok.length > 2) adaylar.push(`${kok}${a}y${a}${son(a, dar)}`);
+    }
+  }
+  return adaylar;
+}
 
 export function motorOlustur(sozluk) {
   const oz = (kok) => sozluk.istisnalar[kok] ?? {};
@@ -62,10 +83,19 @@ export function motorOlustur(sozluk) {
     return (g.tur === 'fiil') === fiil.length > 0;
   }
 
+  // Yalnızca sözlükteki bir fiile oturan yazım düzeltilir; gerisine dokunulmaz.
+  const fiilKokleri = [...new Map(girdiler.filter((g) => g.tur === 'fiil').map((g) => [g.son, g])).values()];
+  const cozulur = (k, liste) => liste.some((g) => g.son[0] === k[0] && cozumle(k, g).length);
+  function duzelt(k) {
+    if (!/(yo(m|n|z|sun|sunuz|lar)?|c[ae]([mzn]|k\p{L}*)|y[ıiuü]m)$/u.test(k) || dokunma.has(k)) return k;
+    if (cozulur(k, fiilKokleri) || cozulur(k, (dizin.get(k[0]) ?? []).filter((g) => g.n === 1))) return k;
+    return konusmaDili(k).find((a) => cozulur(a, fiilKokleri)) ?? k;
+  }
+
   function parcala(metin) {
     const p = [];
     for (const [, atla, kelime, diger] of metin.matchAll(PARCA)) {
-      if (kelime && !/['’]/.test(kelime)) p.push({ kelime: true, s: kelime, k: kucuk(kelime) });
+      if (kelime && !/['’]/.test(kelime)) p.push({ kelime: true, s: kelime, k: duzelt(kucuk(kelime)) });
       else if (kelime || atla) p.push({ s: kelime ?? atla, ozel: true });
       else if (p.length && !p.at(-1).kelime && !p.at(-1).ozel) p.at(-1).s += diger;
       else p.push({ s: diger });
@@ -116,6 +146,8 @@ export function motorOlustur(sozluk) {
     if (k.cumleSonu && sonra !== -1 && !BAGLAC.has(p[sonra].k)) return false;
     if (k.sonraki && !k.sonraki.includes(kelimeTuru(p[sonra]?.k))) return false;
     if (k.sonrakiDegil?.includes(p[sonra]?.k)) return false;
+    // "100 puan" → "yüz numara" olmasın
+    if (k.sayidanSonraDegil && (/\d\s*$/.test(p[i - 1]?.s ?? '') || SAYI.has(p[once]?.k))) return false;
     if (k.nesnesiz && once !== -1) {
       const o = p[once].k;
       if (NESNE.has(o) || p[once].hal === 'ACC' || (p[once].hal === undefined && /[ıiuü]$/.test(o))) return false;

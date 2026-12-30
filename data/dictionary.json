@@ -61,7 +61,9 @@
     "nehir": {"dusme":true},
     "fasıl": {"dusme":true},
     "şekil": {"dusme":true},
-    "firâk": {"yumusak":false}
+    "firâk": {"yumusak":false},
+    "hallet": {"yumusak":true,"genis":"Ar"},
+    "hallol": {"genis":"Ir"}
   },
   "sestes": ["yüz","gül","yaz","iç","aç","kız","at","al","kır","ay","bin","dil","koy","geç","sat","düş","çal","kaz","ara","barış","dolu","kaç","kazan","güven","yan","uç","in","savaş","art","say","yen"],
   "dokunma": ["yazar","gelin","gelir","yedi","alın","işte","geçen","bakan","içecek","yiyecek","doğan","anlar","zamanla","konumuz","kızarmış","kızardı","yakın","adana","uyar","yüzer","inin","adayı","adaya"],
@@ -284,7 +286,34 @@
     {"kok":"kendinize iyi bakın","tur":"sabit","hedef":"nefsinize ihtimâm eyleyin"},
     {"kok":"başım ağrıyor","tur":"sabit","hedef":"derd-i sere mübtelâyım"},
     {"kok":"başım ağrı","tur":"fiil","hedef":"derd-i sere mübtelâ ol","kisi":true},
-    {"kok":"görüldü at","tur":"fiil","hedef":"nazar edip sükût et"}
+    {"kok":"görüldü at","tur":"fiil","hedef":"nazar edip sükût et"},
+    {"kok":"rahatta kal","tur":"fiil","hedef":"müsterîh ol"},
+    {"kok":"rahat ol","tur":"fiil","hedef":"müsterîh ol"},
+    {"kok":"içim rahat","tur":"sabit","hedef":"müsterîhim"},
+    {"kok":"kafana takma","tur":"sabit","hedef":"endîşe buyurma"},
+    {"kok":"takma kafana","tur":"sabit","hedef":"endîşe buyurma"},
+    {"kok":"dert etme","tur":"sabit","hedef":"endîşe buyurma"},
+    {"kok":"canını sıkma","tur":"sabit","hedef":"mükedder olma"},
+    {"kok":"sıkma canını","tur":"sabit","hedef":"mükedder olma"},
+    {"kok":"kafam karış","tur":"fiil","hedef":"zihnim müşevveş ol"},
+    {"kok":"boş yap","tur":"fiil","hedef":"abesle iştigâl et"},
+    {"kok":"helal olsun","tur":"sabit","hedef":"bârekallah"},
+    {"kok":"yoldayım","tur":"sabit","hedef":"yola revân oldum"},
+    {"kok":"işim var","tur":"sabit","hedef":"meşgûliyetim vardır"},
+    {"kok":"işin var mı","tur":"sabit","hedef":"meşgûliyetiniz var mıdır"},
+    {"kok":"müsait misin","tur":"sabit","hedef":"meşgûliyetiniz var mıdır"},
+    {"kok":"müsait misiniz","tur":"sabit","hedef":"meşgûliyetiniz var mıdır"},
+    {"kok":"bakarız","tur":"sabit","hedef":"icâbına bakarız","kosul":{"cumleBasi":true}},
+    {"kok":"dur","tur":"sabit","hedef":"tevakkuf et","kosul":{"cumleBasi":true}},
+    {"kok":"bir tur","tur":"sabit","hedef":"bir def'a","kosul":{"cumleSonu":true}},
+    {"kok":"sabah erken","tur":"sabit","hedef":"ale's-sabâh"},
+    {"kok":"sabah erkenden","tur":"sabit","hedef":"ale's-sabâh"},
+    {"kok":"napıyon","tur":"sabit","hedef":"ne ile meşgûlsünüz"},
+    {"kok":"napıyonuz","tur":"sabit","hedef":"ne ile meşgûlsünüz"},
+    {"kok":"napıyosunuz","tur":"sabit","hedef":"ne ile meşgûlsünüz"},
+    {"kok":"napcam","tur":"sabit","hedef":"ne eyleyeceğim"},
+    {"kok":"napcaz","tur":"sabit","hedef":"ne eyleyeceğiz"},
+    {"kok":"tam puan","tur":"isim","hedef":"aliyyü'l-a'lâ"}
   ],
   "tamlamalar": [
     {"kok":"aşk ateş","tur":"isim","hedef":"âteş-i aşk","izafet":true},
@@ -938,6 +967,13 @@
     {"kok":"yönet","tur":"fiil","hedef":"idâre et"},
     {"kok":"nişanlan","tur":"fiil","hedef":"nâmzed ol"},
     {"kok":"takipçi","tur":"isim","hedef":"mürîd"},
-    {"kok":"video","tur":"isim","hedef":"müteharrik tasvîr"}
+    {"kok":"video","tur":"isim","hedef":"müteharrik tasvîr"},
+    {"kok":"hallet","tur":"fiil","hedef":"hall ü fasl et"},
+    {"kok":"hallol","tur":"fiil","hedef":"hall ü fasl olun"},
+    {"kok":"uğraş","tur":"fiil","hedef":"meşgûl ol"},
+    {"kok":"çabuk","tur":"sabit","hedef":"sür'atle"},
+    {"kok":"knk","tur":"sabit","hedef":"birâder"},
+    {"kok":"kanki","tur":"isim","hedef":"birâder"},
+    {"kok":"puan","tur":"isim","hedef":"numara","kosul":{"sayidanSonraDegil":true}}
   ]
 }

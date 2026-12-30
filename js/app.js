@@ -84,7 +84,7 @@ $('card').addEventListener('click', async () => {
   d.disabled = true;
   bildir('Kart hazırlanıyor…', true);
   try {
-    const blob = await drawCard(girdi.value.trim(), cikti.textContent);
+    const blob = await drawCard(girdi.value.trim(), cikti.textContent, !$('seal').hidden);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'pasaca.png';
@@ -96,6 +96,18 @@ $('card').addEventListener('click', async () => {
   }
   d.disabled = !cikti.textContent;
 });
+
+// Mühür tercihi hatırlanır; depolama kapalıysa yalnızca bu ziyarette geçerli olur.
+function muhurGoster(goster) {
+  $('seal').hidden = !goster;
+  $('seal-toggle').textContent = goster ? 'Mührü kaldır' : 'Mührü geri koy';
+}
+$('seal-toggle').addEventListener('click', () => {
+  const goster = $('seal').hidden;
+  muhurGoster(goster);
+  try { localStorage.setItem('muhur', goster ? 'var' : 'yok'); } catch { /* depolama kapalı */ }
+});
+try { muhurGoster(localStorage.getItem('muhur') !== 'yok'); } catch { /* depolama kapalı */ }
 
 $('clear').addEventListener('click', () => { yaz(''); girdi.focus(); });
 girdi.addEventListener('input', yenile);

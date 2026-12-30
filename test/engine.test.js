@@ -69,6 +69,24 @@ dene('kısa kökler başka kelimeleri bozmaz', [
   ['Kazandık!', 'Muzaffer olduk!'],
   ['Parayı kazandık', 'Akçeyi kesb ettik'],
 ]);
+dene('konuşma dili yazımları', [
+  ['okuyum', 'kırâat edeyim'],
+  ['Gelcem', 'Vâsıl olacağım'],
+  ['gitcez', 'azîmet edeceğiz'],
+  ['yapıyom', 'icrâ etmekteyim'],
+  ['napcam', 'ne eyleyeceğim'],
+  ['söylicektim', 'beyân edecektim'],
+  ['Bu kitabı söyliyim mi', 'İşbu kitâbı beyân edeyim mi'],
+  ['Hocam', 'Üstâdım'],
+  ['Suyum sıcak, ocak soğuk', 'Suyum sıcak, ocak bâriddir'],
+  ['fincan heyecan kucak', 'fincan heyecan kucak'],
+]);
+dene('puan: sayıdan sonra değişmez', [
+  ['Sınav puanım düşük', 'İmtihan numaram düşük'],
+  ['Tam puan aldım', "Aliyyü'l-a'lâ aldım"],
+  ['100 puan, yüz puan, %50 puanı', '100 puan, yüz puan, %50 puanı'],
+  ['On beş puanla geçtim', 'On beş puanla geçtim'],
+]);
 dene('büyük harf, noktalama, İ/ı', [
   ['EVE GİTTİM!', 'HÂNEYE AZÎMET ETTİM!'],
   ['İzin verdi.', 'Müsaade buyurdu.'],

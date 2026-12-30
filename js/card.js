@@ -27,7 +27,22 @@ function satirlar(c, metin, en) {
   return sonuc;
 }
 
-export async function drawCard(asil, pasaca) {
+function muhurBas(c, x, y) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(-0.16);
+  c.fillStyle = RENK.surh;
+  c.beginPath(); c.ellipse(0, 0, 70, 86, 0, 0, 7); c.fill();
+  c.strokeStyle = RENK.kagit; c.lineWidth = 2.5;
+  c.beginPath(); c.ellipse(0, 0, 61, 77, 0, 0, 7); c.stroke();
+  c.fillStyle = RENK.kagit;
+  c.font = `700 34px ${EVRAK}`;
+  c.textAlign = 'center';
+  c.fillText('Paşaca', 0, 11);
+  c.restore();
+}
+
+export async function drawCard(asil, pasaca, muhurlu = true) {
   // Yazı tipi inmezse Georgia ile devam et, kartı bekletme
   await Promise.race([
     Promise.allSettled([
@@ -50,10 +65,10 @@ export async function drawCard(asil, pasaca) {
   }
   const anaBoy = ana.length * boy * 1.35;
   c.font = `400 34px ${ARAYUZ}`;
-  const altEn = en - 170; // mühre yer
+  const altEn = muhurlu ? en - 170 : en; // mühre yer
   const alt = satirlar(c, asil, altEn);
-  const altBoy = alt.length * 46;
-  const Y = Math.round(Math.max(1080, 130 + anaBoy + 90 + Math.max(altBoy, 170) + 130));
+  const altBoy = Math.max(alt.length * 46, muhurlu ? 170 : 0);
+  const Y = Math.round(Math.max(1080, 130 + anaBoy + 90 + altBoy + 130));
 
   tuval.width = G;
   tuval.height = Y;
@@ -76,7 +91,7 @@ export async function drawCard(asil, pasaca) {
   c.strokeRect(86, 86, G - 172, Y - 172);
 
   c.textBaseline = 'alphabetic';
-  const altUst = Y - 130 - Math.max(altBoy, 170);
+  const altUst = Y - 130 - altBoy;
   c.fillStyle = RENK.murekkep;
   c.font = `400 ${boy}px ${EVRAK}`;
   const anaUst = 130 + Math.max(0, (altUst - 60 - 130 - anaBoy) / 2);
@@ -86,18 +101,7 @@ export async function drawCard(asil, pasaca) {
   c.font = `400 34px ${ARAYUZ}`;
   alt.forEach((s, i) => c.fillText(s, kenar, Y - 130 - (alt.length - 1 - i) * 46));
 
-  c.save();
-  c.translate(G - kenar - 62, Y - 130 - 78);
-  c.rotate(-0.16);
-  c.fillStyle = RENK.surh;
-  c.beginPath(); c.ellipse(0, 0, 70, 86, 0, 0, 7); c.fill();
-  c.strokeStyle = RENK.kagit; c.lineWidth = 2.5;
-  c.beginPath(); c.ellipse(0, 0, 61, 77, 0, 0, 7); c.stroke();
-  c.fillStyle = RENK.kagit;
-  c.font = `700 34px ${EVRAK}`;
-  c.textAlign = 'center';
-  c.fillText('Paşaca', 0, 11);
-  c.restore();
+  if (muhurlu) muhurBas(c, G - kenar - 62, Y - 130 - 78);
 
   return new Promise((tamam, hata) => tuval.toBlob((b) => (b ? tamam(b) : hata(new Error('PNG üretilemedi'))), 'image/png'));
 }
