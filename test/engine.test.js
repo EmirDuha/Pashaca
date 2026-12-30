@@ -58,6 +58,17 @@ dene('tamlamalar listeden', [
   ['onun bakış açısı', 'onun nokta-i nazarı'],
   ['bakış açım', 'nokta-i nazarım'],
 ]);
+dene('kısa kökler başka kelimeleri bozmaz', [
+  ['Yakın', 'Yakın'],
+  ['Yanımda dur', 'Yanımda dur'],
+  ['Adana', 'Adana'],
+  ['koyun', 'koyun'],
+  ['Bin lira', 'Bin lira'],
+  ['Kaç kişi', 'Kaç şahıs'],
+  ['Hırsız kaçtı', 'Sârik firâr etti'],
+  ['Kazandık!', 'Muzaffer olduk!'],
+  ['Parayı kazandık', 'Akçeyi kesb ettik'],
+]);
 dene('büyük harf, noktalama, İ/ı', [
   ['EVE GİTTİM!', 'HÂNEYE AZÎMET ETTİM!'],
   ['İzin verdi.', 'Müsaade buyurdu.'],
