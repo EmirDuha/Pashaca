@@ -219,6 +219,9 @@ export function motorOlustur(sozluk) {
     if (!k) return true;
     const once = komsu(p, i, -1), sonra = komsu(p, j, 1);
     if (k.yalin && a.length) return false;
+    if (k.bicim && !new RegExp(k.bicim).test(p[j].k)) return false; // "vardım" evet, "vardı" hayır
+    // İstanbul'da oturuyorum → ikāmet; kesme işaretli yer adı hemen önce gelmeli
+    if (k.ozelYerde && !(/^[ \t]+$/.test(p[i - 1]?.s ?? '') && p[i - 2]?.ozel && /['’][dt][ae]$/.test(p[i - 2].s))) return false;
     if (k.cumleBasi && once !== -1 && !BAGLAC.has(p[once].k)) return false;
     if (k.cumleSonu && sonra !== -1 && !BAGLAC.has(p[sonra].k)) return false;
     if (k.sonraki && !k.sonraki.includes(kelimeTuru(p[sonra]?.k))) return false;

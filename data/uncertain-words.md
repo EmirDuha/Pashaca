@@ -55,7 +55,6 @@ Aşağıdakiler 30 Aralık 2026'da gözden geçirildi. Şiir diline yakın bulun
 | dünya savaşı | harb-i umûmî | Asıl olarak Birinci Dünya Savaşı |
 | Avrupa | Frengistan | Eski kullanım, biraz alaycı durur |
 | hastayım / hasta oldum | marîz / nâ-mizâc | İkisi ayrı kelimeyle çıkıyor |
-| al- / ver- | ahz et- / i'tâ et- | Gerçek, ama her deyime oturmaz ("alev ahz etti") |
 | -den çık- | hurûc et- | Yalnızca "evden çık-" yapısında kullanılır |
 | balkon | şâhnişîn | Asıl olarak cumba |
 | bebek | nevzâd | Yeni doğan demek; "bebeğim" hitabında tuhaf |
@@ -64,7 +63,7 @@ Aşağıdakiler 30 Aralık 2026'da gözden geçirildi. Şiir diline yakın bulun
 | kullanıcı adı | mahlas | Bilerek yapılmış bir benzetme |
 | adın ne / kaç yaşındasın | ism-i âlîniz nedir / sinn-i âlîniz kaçtır | İkincisinin yaygınlığından emin değilim |
 | kilo al- | semir- | Daha çok hayvan için; kaba kaçabilir |
-| mezun ol-, haklı | (çevrilmedi) | Oturan bir karşılık bulamadım |
+| haklı | (çevrilmedi) | "O haklı" için oturan bir karşılık bulamadım; "haklıyım" ve "haklısın" çevriliyor |
 | hatırlat- | ihtâr et- | Bugün daha çok "uyarmak" anlaşılıyor |
 | düşür- | ıskât et- | Gerçek, ama hukuk diline yakın |
 | yedir- | it'âm et- | Gerçek, ama az bilinir |
@@ -76,3 +75,20 @@ Aşağıdakiler 30 Aralık 2026'da gözden geçirildi. Şiir diline yakın bulun
 | Kelime | Karşılık | Sonuç |
 |---|---|---|
 | kaba | nâdân | Doğru. İkinci anlamı "sert ve gönül kırıcı, kaba (kimse)"; yalnızca insandan söz edildiği belliyse çevrilir |
+| ver- | i'tâ et- | Doğru (Kubbealtı). Bilgi, maaş, tembih, çek gibi şeyler için; deyimler ayrı girişlerde |
+| al- | ahz et- | Doğru (Kubbealtı, TDK): almak, kabul etmek. Deyimler ayrı girişlerde |
+| intikam al- | ahz-ı sâr et- | Doğru (Kubbealtı) |
+| alev al- | iştiâl et- | "İştiâl" alev alma demek (Kubbealtı); fiil hâli bizim kurduğumuz |
+| önlem al- | tedbîr ittihâz et- | "Tedbir ittihazı" geçiyor (Kubbealtı) |
+| görev / sorumluluk al- | deruhde et- | Doğru (Kubbealtı): vazîfeyi deruhte etmek |
+| hafife al- | istihfâf et- | Doğru (Kubbealtı) |
+| dikkate al- | nazar-ı dikkate al- | Doğru (Kubbealtı) |
+| zaman ver- | mühlet ver- | Doğru (Kubbealtı) |
+| yara al- | mecrûh ol- | "Mecrûh" yaralı demek (Kubbealtı) |
+| gözaltına al- | tevkîf et- | Asıl olarak tutuklamak (Kubbealtı) |
+| özle- | iştiyâk duy- | Doğru (Kubbealtı, TDK) |
+| ara- (eşya, iş, ev) | taharrî et- | Doğru (Kubbealtı, TDK); insan ve telefonla arama için kullanılmaz |
+| var- (bir yere) | muvâsalat et- | Doğru (Kubbealtı) |
+| geç- (köprüden, yıllar) | mürûr et- | Doğru (Kubbealtı) |
+| otur- (bir şehirde) | ikāmet et- | Doğru (Kubbealtı); yalnızca kesme işaretli yer adından sonra |
+| mezun | me'zûn | Doğru (Kubbealtı) |

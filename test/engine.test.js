@@ -233,3 +233,28 @@ dene('edebî metinden çıkanlar', [
   ['Sürekli yeniden yazılan', 'Mütemâdiyen yeni baştan tahrîr olunan'],
   ['Ne kadar çok şey', 'Ne kadar çok şey'],
 ]);
+dene('al- ve ver- deyimleri', [
+  ['Ev alev aldı', 'Hâne iştiâl etti'],
+  ['İntikam alacağım', 'Ahz-ı sâr edeceğim'],
+  ['Önlem alındı', 'Tedbîr ittihâz olundu'],
+  ['Karar verildi', 'Karâr verildi'],
+  ['Dikkate almadı', 'Nazar-ı dikkate almadı'],
+  ['Bu işe son verdik', 'Bu işe nihâyet verdik'],
+  ['İşten çıkardılar', 'Vazîfeden azl ettiler'],
+  ['Bana bir kalem verdi', "Bendenize bir kalem i'tâ etti"],
+  ['Maaşımı aldım', 'Maaşımı ahz ettim'],
+]);
+dene('bağlama bakan fiiller', [
+  ['Sorularınızı sorabilirsiniz', 'Suâllerinizi sorabilirsiniz'],
+  ['Bana soru soruldu', 'Bendenize suâl soruldu'],
+  ['Sorunuzu sorun', 'Suâlinizi sorun'],
+  ['Köyümü özledim', 'Karyeme iştiyâk duydum'],
+  ["İstanbul'da oturuyorum", "Dersaâdet'te ikāmet etmekteyim"],
+  ['Koltuğa oturdu', 'Koltuğa oturdu'],
+  ['Eve vardım', 'Hâneye muvâsalat ettim'],
+  ['Orada araba vardı', 'O mahalde araba vardı'],
+  ['Anahtarımı arıyorum', 'Miftâhımı taharrî etmekteyim'],
+  ['Annemi aradım', 'Vâlidemi aradım'],
+  ['Köprüden geçtim', 'Köprüden mürûr ettim'],
+  ['Dersi geçtim', 'Dersi geçtim'],
+]);
