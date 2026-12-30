@@ -79,18 +79,18 @@ dene('konuşma dili yazımları', [
   ['Bu kitabı söyliyim mi', 'İşbu kitâbı beyân edeyim mi'],
   ['Hocam', 'Üstâdım'],
   ['Suyum sıcak, ocak soğuk', 'Suyum sıcak, ocak bâriddir'],
-  ['fincan heyecan kucak', 'fincan heyecan kucak'],
+  ['fincan heyecan kucak', 'fincan heyecân kucak'],
 ]);
 dene('puan: sayıdan sonra değişmez', [
   ['Sınav puanım düşük', 'İmtihan numaram düşük'],
-  ['Tam puan aldım', "Aliyyü'l-a'lâ aldım"],
+  ['Tam puan aldım', "Aliyyü'l-a'lâ ahz ettim"],
   ['100 puan, yüz puan, %50 puanı', '100 puan, yüz puan, %50 puanı'],
   ['On beş puanla geçtim', 'On beş puanla geçtim'],
 ]);
 dene('büyük harf, noktalama, İ/ı', [
   ['EVE GİTTİM!', 'HÂNEYE AZÎMET ETTİM!'],
   ['İzin verdi.', 'Müsaade buyurdu.'],
-  ['ISPARTA İzmir ışık IŞIK', 'ISPARTA İzmir ışık IŞIK'],
+  ['ISPARTA İzmir ışık IŞIK', 'ISPARTA İzmir ziyâ ZİYÂ'],
   ["Ev'de, @ev #ev https://ev.com/ev a@ev.com 😀\n  eve…", "Ev'de, @ev #ev https://ev.com/ev a@ev.com 😀\n  hâneye…"],
   ['', ''],
 ]);
@@ -109,3 +109,117 @@ test('sözlük tutarlı', () => {
     assert.equal(g.kok, g.kok.toLocaleLowerCase('tr'));
   }
 });
+dene('genişletilen sözlük', [
+  ["İstanbul'da deprem oldu", "Dersaâdet'te zelzele oldu"],
+  ["Ankara'da kaldık", "Ankara'da kaldık"],
+  ["Avrupa'nın müzesi", "Frengistan'ın müzehânesi"],
+  ['Cumhurbaşkanı konuştu', 'Reîs-i cumhûr mükâleme etti'],
+  ['Kamuoyunu bilgilendirdik', 'Efkâr-ı umûmiyeyi bilgilendirdik'],
+  ['Borcum var, kağıda yazdım', 'Deynim vardır, kâğıda tahrîr ettim'],
+  ['Senden hoşlanıyorum', 'Zât-ı âlînizden hazz etmekteyim'],
+  ['Bulunduğum yer güzel', 'Bulunduğum yer latîftir'],
+  ['Bana zorla yemek yedirdiler', 'Bendenize cebren taâm it\'âm ettiler'],
+]);
+dene('bağlama göre fiil ve sıfat', [
+  ['Evi yandı', 'Hânesi muhterik oldu'],
+  ['Evi yaktı', 'Hâneyi ihrâk etti'],
+  ['Bu şarkıya bayıldım', 'Bu şarkıya meftûn oldum'],
+  ['Sıcaktan bayıldım', 'Sıcaktan bayıldım'],
+  ['Şu metni çevir', 'Şu metni tercüme et'],
+  ['Kolu çevir', 'Kolu çevir'],
+  ['Kaba kağıt', 'Kaba kâğıd'],
+  ['Kaba kumaş', 'Kaba kumaş'],
+  ['Bu kumaş çok kaba', 'Bu kumaş gayet kaba'],
+  ['Komşumuz çok kaba', 'Komşumuz gayet nâdândır'],
+  ['Kaba bir adam', 'Nâdân bir zât'],
+  ['Çok kabasın', 'Gayet nâdânsın'],
+  ['Bana kaba davrandı', 'Bendenize nâdân muâmele etti'],
+  ['Evden çıktım', 'Hâneden hurûc ettim'],
+  ['Eve doğru yürüdüm', 'Hâneye doğru yürüdüm'],
+  ['Resmi kurumlar kapalı', 'Resmî müesseseler mesdûddur'],
+  ['Resmi çizdim', 'Tasvîri resm ettim'],
+  ['Almanca öğreniyorum', 'Almanca taallüm etmekteyim'],
+]);
+dene('uzun metinden çıkanlar', [
+  ['Dün akşam işten çıktım', 'Dün akşam vazîfeden hurûc ettim'],
+  ['Dün geldim', 'Dünkü gün vâsıl oldum'],
+  ['Neyse ki sınav kolaydı', 'Bereket versin ki imtihan âsândı'],
+  ['Sinirim bozuldu', 'Asabım bozuldu'],
+  ['Bize gelsene', 'Bize teşrîf buyursana'],
+  ['Kasiyer bana kaba davrandı', 'Veznedâr bendenize nâdân muâmele etti'],
+]);
+dene('fiil ekleri', [
+  ['Yemek yedikten sonra konuşuruz', 'Taâm ettikten sonra mükâleme ederiz'],
+  ['Gelseydim görürdüm', 'Vâsıl olsaydım müşâhede ederdim'],
+  ['gelmeyebilir', 'vâsıl olmayabilir'],
+  ['yaptıklarımı', 'icrâ ettiklerimi'],
+  ['yapacaklarını', 'icrâ edeceklerini'],
+  ['gelesin', 'teşrîf buyurasın'],
+  ['yapıverdi', 'icrâ ediverdi'],
+  ['yapmaksızın', 'icrâ etmeksizin'],
+  ['yapıncaya', 'icrâ edinceye'],
+  ['ölürcesine', 'vefât edercesine'],
+  ['öpesim', 'takbîl edesim'],
+  ['okuyucular', 'kırâat ediciler'],
+  ['anlamazlıktan', 'fehm etmezlikten'],
+  ['gitmektense', 'azîmet etmektense'],
+  ['gelmişsindir', 'teşrîf buyurmuşsundur'],
+  ['Koşa koşa geldim', 'Seğirte seğirte vâsıl oldum'],
+]);
+dene('edilgen ve ettirgen', [
+  ['yaptırdım', 'icrâ ettirdim'],
+  ['yaptırıldı', 'icrâ ettirildi'],
+  ['silindi', 'imhâ olundu'],
+  ['beklettiler', 'intizâr ettirdiler'],
+  ['uyandırdı', 'bîdâr etti'],
+  ['kolaylaştırıldı', 'âsânlaştırıldı'],
+]);
+dene('isim ekleri', [
+  ['öğretmenlik', 'muallimlik'],
+  ['anneciğim', 'vâlideciğim'],
+  ['adamcağız', 'zâtçağız'],
+  ['annemgil', 'vâlidemgil'],
+  ['evsizlik', 'bî-mekânlık'],
+  ['delicesine', 'mecnûncasına'],
+  ['çocuksu', 'sabîvârî'],
+  ['evlerimizdekilerden', 'hânelerimizdekilerden'],
+  ['Evde miydiniz?', 'Hânede miydiniz?'],
+]);
+dene('eke benzeyip ek olmayanlar', [
+  ['yaka kaça yapıştı yakıştı', 'yaka kaça yapıştı yakıştı'],
+  ['Artık yetti', 'Artık yetti'],
+  ['kurulu sunucu yazıcı kuruş', 'kurulu sunucu yazıcı kuruş'],
+]);
+dene('uzun metinlerde bozuk çıkanlar', [
+  ['Dedemin küçük bir evi vardı', 'Büyük pederimin sagîr bir hânesi vardı'],
+  ['Şirketin satıldığını açıkladılar', 'Kumpanyanın fürûht olunduğunu îzâh ettiler'],
+  ['Ürünün değiştirilmesini istedim', 'Ürünün tebdîl olunmasını istedim'],
+  ['Domatesleri küçük parçalara kesin', "Domatesleri sagîr parçalara kat' edin"],
+  ['Kesin bilgi', "Kat'î ma'lûmât"],
+  ['Yeni işin nasıl gidiyor?', 'Yeni işin ne hâldedir?'],
+  ['Oyuncular çok başarılı', 'Oyuncular gayet muvaffakiyetli'],
+  ['Pizza söyleyelim mi?', 'Pizza sipâriş edelim mi?'],
+  ['getirdiğimiz yiyecekleri pişirdik', "celb ettiğimiz erzâkı tabh ettik"],
+  ['Seni ne kadar sevdiğimi bil', 'Zât-ı âlînizi ne derece sevdiğimi bilin'],
+]);
+dene('beklemek yönelme ister', [
+  ['Seni bir saattir bekliyorum', 'Zât-ı âlînize bir saattir intizâr etmekteyim'],
+  ['Beni bekle', 'Bendenize intizâr et'],
+  ['Onu bekledik', 'Ona intizâr ettik'],
+  ['Otobüsü yarım saat bekledim', 'Otobüse yarım saat intizâr ettim'],
+  ['Doktoru bekliyoruz', 'Tabîbe intizâr etmekteyiz'],
+  ["Ali'yi bekliyorum", "Ali'ye intizâr etmekteyim"],
+  ['Annesi bekliyor', 'Vâlidesi intizâr etmektedir'],
+  ['Beni iki saat beklettiler', 'Bendenizi iki saat intizâr ettirdiler'],
+  ['Seni görünce bekledim', 'Zât-ı âlînizi müşâhede edince intizâr ettim'],
+]);
+dene('metin boyunca tek hitap', [
+  ['Seni özledim. Neden gelmedin?', 'Zât-ı âlînize müştâkım. Ne sebeble teşrîf buyurmadınız?'],
+  ['Telefonunu aç, seni arıyorum', 'Telefonunuzu açın, zât-ı âlînizi arıyorum'],
+  ['Sana söyledim, neden dinlemiyorsun?', 'Zât-ı âlînize beyân ettim, ne sebeble istimâ etmemektesiniz?'],
+  ['Seni özledim, patronun geldi mi?', 'Zât-ı âlînize müştâkım, velînîmetiniz vâsıl oldu mu?'],
+  ['Sana adamın arabasını gösterdim', 'Zât-ı âlînize zâtın arabasını irâe ettim'],
+  ['Beni arama, seni sevmiyorum. Uzak dur.', 'Bendenizi aramayın, zât-ı âlînizi sevmem. Uzak durun.'],
+  ['Bana neden yalan söyledin?', "Bendenize ne sebeble hilâf-ı hakîkat beyân ettin?"],
+  ['Ödevini yap', 'Vazîfeni icrâ et'],
+]);

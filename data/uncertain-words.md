@@ -45,3 +45,34 @@ Aşağıdakiler 30 Aralık 2026'da gözden geçirildi. Şiir diline yakın bulun
 | göster- | irâe et- | Gerçek, ama az bilinir |
 | gençlik / sonbahar | şebâb / hazân | Şiir diline yakın |
 | haklısın | hakkınız vardır | "Hakkınız var" eski kullanım, yanlış anlaşılabilir |
+| borç | deyn | Gerçek, ama hukuk diline yakın |
+| fiyat | bahâ | Çoğulu ("bahâlar") yadırganabilir |
+| yalnızlık | uzlet | Kendi isteğiyle köşeye çekilmek demek |
+| içki | müskirât | Çoğul bir kelime, "içkiler" tuhaf durur |
+| hayır | hâşâ | Bilerek abartılı; yalnızca cümle başında |
+| indir- / yükle- (dosya) | tenzîl et- / tahmîl et- | Kelimeler gerçek, dosya için kullanım bizim şakamız |
+| müze | müzehâne | Geç dönem |
+| dünya savaşı | harb-i umûmî | Asıl olarak Birinci Dünya Savaşı |
+| Avrupa | Frengistan | Eski kullanım, biraz alaycı durur |
+| hastayım / hasta oldum | marîz / nâ-mizâc | İkisi ayrı kelimeyle çıkıyor |
+| al- / ver- | ahz et- / i'tâ et- | Gerçek, ama her deyime oturmaz ("alev ahz etti") |
+| -den çık- | hurûc et- | Yalnızca "evden çık-" yapısında kullanılır |
+| balkon | şâhnişîn | Asıl olarak cumba |
+| bebek | nevzâd | Yeni doğan demek; "bebeğim" hitabında tuhaf |
+| proje | lâyiha | Asıl olarak tasarı, rapor |
+| şifre | parola | Geç dönem |
+| kullanıcı adı | mahlas | Bilerek yapılmış bir benzetme |
+| adın ne / kaç yaşındasın | ism-i âlîniz nedir / sinn-i âlîniz kaçtır | İkincisinin yaygınlığından emin değilim |
+| kilo al- | semir- | Daha çok hayvan için; kaba kaçabilir |
+| mezun ol-, haklı | (çevrilmedi) | Oturan bir karşılık bulamadım |
+| hatırlat- | ihtâr et- | Bugün daha çok "uyarmak" anlaşılıyor |
+| düşür- | ıskât et- | Gerçek, ama hukuk diline yakın |
+| yedir- | it'âm et- | Gerçek, ama az bilinir |
+| satıcı | bâyi | Bugün "bayi" başka anlama kaymış |
+| çocuksu | sabîvârî | "-vârî" gerçek bir ek, bu birleşim bizim |
+
+## Sözlükten doğrulananlar
+
+| Kelime | Karşılık | Sonuç |
+|---|---|---|
+| kaba | nâdân | Doğru. İkinci anlamı "sert ve gönül kırıcı, kaba (kimse)"; yalnızca insandan söz edildiği belliyse çevrilir |
