@@ -89,8 +89,8 @@
   "sestes": ["yüz","gül","yaz","iç","aç","kız","at","al","kır","ay","bin","dil","koy","geç","sat","düş","çal","kaz","ara","barış","dolu","kaç","kazan","güven","yan","uç","in","savaş","art","say","yen"],
   "dokunma": ["olayım","kuruş","kuruşu","kuruşa","kursa","kursun","yemiş","yerler","keser","kalkan","yazarlar","geliş","girişti","alınma","alınmayın","bağlama","yer","kurul","yazar","gelin","gelir","yedi","alın","işte","geçen","bakan","içecek","yiyecek","doğan","anlar","zamanla","konumuz","kızarmış","kızardı","yakın","adana","uyar","yüzer","inin","adayı","adaya","dile","sunun","alan","alanı","alanım","alana","alanda","alem","almanca","alman","almanlar","almanya","alıcı","alıcılar","verem","veren","atan","yaman","kapanış","yazdır","açtır","güldür","yapış","yakış","bakış","sıkış","denen","ekim","yıkım","seçim"],
   "sifatlar": ["tatlı","pis","uzun","kısa","meşgul","sıcak","garip","zengin","fakir","rahat","mükemmel","muhteşem","sıkıcı","korkunç","acı","geç","erken","az","boş","dolu","ağır","genç","yaşlı"],
-  "catisiz": ["ye","al","bul","çık","çevir","bayıl","yaşa","bin","uy","kes","gel","dön","gir","kalk","gör","düş","öl","bit","kaçtır","yendir","kızdır"],
-  "yalinIsimler": ["telefon","otobüs","iş","göz","el","ayak","baş","yan","akıl","kapı","yol","çanta","araba","film","kahve","çay","oda","masa","bilgisayar","ekran","kargo","taksi","sıra","hayat","can","ad","isim","saç","kol","bacak","aile","eş","dost","oyun","plan","karar","söz","cüzdan","bilet","cevap","maaş","pencere","tren","metro","minibüs","trafik","uyku","burun","ağız","kulak","ömür","keyif","gönül","ihtiyaç","fikir","niyet","ilgi","şarkı","bahçe","hal"],
+  "catisiz": ["ayırt","ayırtıl","ye","al","bul","çık","çevir","bayıl","yaşa","bin","uy","kes","gel","dön","gir","kalk","gör","düş","öl","bit","kaçtır","yendir","kızdır"],
+  "yalinIsimler": ["yük","telefon","otobüs","iş","göz","el","ayak","baş","yan","akıl","kapı","yol","çanta","araba","film","kahve","çay","oda","masa","bilgisayar","ekran","kargo","taksi","sıra","hayat","can","ad","isim","saç","kol","bacak","aile","eş","dost","oyun","plan","karar","söz","cüzdan","bilet","cevap","maaş","pencere","tren","metro","minibüs","trafik","uyku","burun","ağız","kulak","ömür","keyif","gönül","ihtiyaç","fikir","niyet","ilgi","şarkı","bahçe","hal"],
   "insanlar": ["adam","kadın","erkek","kız","oğlan","çocuk","insan","kişi","biri","birisi","kimse","herif","tip","komşu","patron","müdür","öğretmen","hoca","doktor","garson","şoför","memur","polis","müşteri","arkadaş","dost","sevgili","kardeş","abi","abla","anne","baba","amca","teyze","dayı","dede","nine","koca","karı","eş","kuzen","yeğen","enişte","damat","gelin","kayınvalide","kayınpeder","komutan","başkan","bakan","asker","satıcı","kasiyer","hemşire","sekreter","işçi","usta","çırak","öğrenci","sahip","misafir"],
   "gecissiz": ["git","gel","dön","art","azal","geliş","kaç","yüksel","değiş","uyan","koş","ağla","kalk","gerçekleş","yayıl","çoğal","ayrıl","öl","doğ"],
   "kaliplar": [
@@ -528,7 +528,10 @@
     {"kok":"mutluluklar dilerim","tur":"sabit","hedef":"saâdetler temennî ederim"},
     {"kok":"belki de","tur":"sabit","hedef":"ihtimâl ki"},
     {"kok":"neredesin sen","tur":"sabit","hedef":"ne mahaldesiniz"},
-    {"kok":"ne olayım","tur":"sabit","hedef":"ne olayım"}
+    {"kok":"ne olayım","tur":"sabit","hedef":"ne olayım"},
+    {"kok":"ayırt et","tur":"fiil","hedef":"tefrîk et"},
+    {"kok":"ne kadar çok","tur":"sabit","hedef":"ne kadar çok"},
+    {"kok":"tekrar tekrar","tur":"sabit","hedef":"mükerreren"}
   ],
   "tamlamalar": [
     {"kok":"aşk ateş","tur":"isim","hedef":"âteş-i aşk","izafet":true},
@@ -599,8 +602,9 @@
     {"kok":"aslında","tur":"sabit","hedef":"fi'l-hakîka"},
     {"kok":"özellikle","tur":"sabit","hedef":"bilhassa"},
     {"kok":"sadece","tur":"sabit","hedef":"münhasıran"},
-    {"kok":"tekrar","tur":"sabit","hedef":"mükerreren"},
-    {"kok":"yeniden","tur":"sabit","hedef":"mükerreren"},
+    {"kok":"tekrar","tur":"sabit","hedef":"tekrâr"},
+    {"kok":"yeniden","tur":"sabit","hedef":"yeni baştan","kosul":{"onceki":["sürekli","hep","durmadan"]}},
+    {"kok":"yeniden","tur":"sabit","hedef":"tekrâr"},
     {"kok":"maalesef","tur":"sabit","hedef":"maatteessüf"},
     {"kok":"keşke","tur":"sabit","hedef":"kâşki"},
     {"kok":"neyse","tur":"sabit","hedef":"her ne hâl ise"},
@@ -637,7 +641,7 @@
     {"kok":"nasıl","tur":"sabit","hedef":"ne sûretle","kosul":{"sonraki":["fiil"]}},
     {"kok":"var","tur":"sabit","hedef":"vardır","kosul":{"cumleSonu":true}},
     {"kok":"yok","tur":"sabit","hedef":"yoktur","kosul":{"cumleSonu":true}},
-    {"kok":"değil","tur":"sabit","hedef":"değildir","kosul":{"cumleSonu":true}},
+    {"kok":"değil","tur":"sabit","hedef":"değildir","kosul":{"cumleSonu":true,"yuklem":true}},
     {"kok":"vallahi","tur":"sabit","hedef":"vallâhi"},
     {"kok":"valla","tur":"sabit","hedef":"vallâhi"},
     {"kok":"oha","tur":"sabit","hedef":"fesübhânallah"},
@@ -899,6 +903,7 @@
     {"kok":"kaybol","tur":"fiil","hedef":"zâyi ol"},
     {"kok":"getir","tur":"fiil","hedef":"celb et"},
     {"kok":"götür","tur":"fiil","hedef":"îsâl et"},
+    {"kok":"taşı","tur":"fiil","hedef":"hâmil ol","yonelme":true,"kosul":{"yaninda":["ağırlı","yük","anlam","sorumlulu","değer"]}},
     {"kok":"taşı","tur":"fiil","hedef":"nakl et"},
     {"kok":"topla","tur":"fiil","hedef":"cem et"},
     {"kok":"ekle","tur":"fiil","hedef":"ilâve et"},
@@ -1666,6 +1671,7 @@
     {"kok":"denizci","tur":"isim","hedef":"bahriyeli"},
     {"kok":"seslen","tur":"fiil","hedef":"nidâ et"},
     {"kok":"edil","tur":"fiil","hedef":"olun"},
-    {"kok":"büyüklerimiz","tur":"isim","hedef":"ekâbirimiz"}
+    {"kok":"büyüklerimiz","tur":"isim","hedef":"ekâbirimiz"},
+    {"kok":"hafıza","tur":"isim","hedef":"hâfıza"}
   ]
 }

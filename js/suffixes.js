@@ -42,7 +42,7 @@ const ISIMDEN = [['LIK', 'isim2'], ['CI', 'isim3'], ['CIK', 'isim2'], ['CAGIZ', 
 const ZAMAN = [
   ['E2T', 'son'], ['E3T', 'son'], ['E2C', 'son'], ['E2CC', 'son'], ['E3C', 'son'], ['IST1T', 'son'], ['IST1C', 'son'], ['SANA', 'son'], ['SANIZA', 'son'],
   ['DI', 'gecmis'], ['MIS', 'kisi2'], ['YOR', 'kisi2'], ['FUT', 'gelecek'], ['NEC', 'kisi2'], ['SA', 'dilek'], ['MAKTA', 'kisi2'],
-  ['DIK', 'dik'], ['AN', 'isim2'], ['MAK', 'mak'], ['MA', 'isim2'],
+  ['DIK', 'dik'], ['AN', 'isim2'], ['MAK', 'mak'], ['MA', 'ma'],
   ...git('son', 'IP', 'ARAK', 'DIKCA', 'MADAN', 'ALI', 'MAKSIZIN'), ['INCA', 'inca'],
   ['OPT', 'istek'], ['IS', 'is'], ['ICI', 'isim2'], ['ASI', 'asi'],
 ];
@@ -65,6 +65,7 @@ const GECIS = {
   istek: [...git('son', 'K2T', 'K2C', 'K3C'), ['HDI', 'kisi1'], ['HMIS', 'kisi2']],
   is: [['PL', 'cogul'], ...IYELIK, ...DURUM],
   asi: IYELIK,
+  ma: [['PL', 'cogul'], ...IYELIK, ...DURUM.filter(([e]) => e !== 'CA'), ...KOPULA], // kurmaca, bulmaca ayrı kelimelerdir
   inca: [['DAT', 'son']],
   kisi1: KISI1,
   gecmis: [...git('sartli', 'k1T', 'k2T', 'k1C', 'k2C', 'k3C'), ['HSA', 'kisi1'], ['HDI', 'son']],

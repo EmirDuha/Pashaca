@@ -225,6 +225,10 @@ export function motorOlustur(sozluk) {
     if (k.sonrakiDegil?.includes(p[sonra]?.k)) return false;
     if (k.onceki && !k.onceki.some((x) => p[once]?.k.startsWith(x))) return false;
     if (k.oncekiHal && !halde(p[once], k.oncekiHal)) return false;
+    // ağırlığı taşı-, taşıdığı ağırlık: nesne fiilin yanında, önde ya da arkada
+    if (k.yaninda && !k.yaninda.some((x) => p[once]?.k.startsWith(x) || p[sonra]?.k.startsWith(x))) return false;
+    // "bitene değil, sürene": karşıtlık kuran değil'e -dir gelmez; "hazır değil, …" yüklemdir
+    if (k.yuklem && /^\s*,/.test(p[j + 1]?.s ?? '') && kelimeTuru(p[once]?.k) !== 'sıfat') return false;
     if (k.insan && !insanIcin(p, i, j, a)) return false;
     if (k.oncekiHalDegil && halde(p[once], k.oncekiHalDegil)) return false;
     // "100 puan" → "yüz numara" olmasın
@@ -332,7 +336,7 @@ export function motorOlustur(sozluk) {
   function yonelmeIster(p, i) {
     for (let x = komsu(p, i, 1); x !== -1 && !BAGLAC.has(p[x].k); x = komsu(p, x, 1)) {
       const { k } = p[x];
-      if (yonelenler.some((g) => cozumle(k, g).length)) return true;
+      if (yonelenler.some((g) => cozumle(k, g).length && (g.kosul?.yaninda ?? ['']).some((n) => (p[i].k ?? '').startsWith(n)))) return true;
       if (!NESNE_DEGIL.has(k) && !/[dt][ıiuü]r$/.test(k) && kelimeTuru(k) === 'fiil') return false;
     }
     return false;

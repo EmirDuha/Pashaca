@@ -223,3 +223,13 @@ dene('metin boyunca tek hitap', [
   ['Bana neden yalan söyledin?', "Bendenize ne sebeble hilâf-ı hakîkat beyân ettin?"],
   ['Ödevini yap', 'Vazîfeni icrâ et'],
 ]);
+dene('edebî metinden çıkanlar', [
+  ['Biten şeylere değil, anlara tutunur', 'Hitâm bulan şeylere değil, anlara tutunur'],
+  ['Rapor hazır değil, bekle', 'Lâyiha âmâde değildir, intizâr et'],
+  ['Neyin kurmaca olduğunu ayırt etmek', 'Neyin kurmaca olduğunu tefrîk etmek'],
+  ['Taşıyamadığı ağırlığı taşır', 'Hâmil olamadığı sıklete hâmil olur'],
+  ['Çantayı taşıdım', 'Çantayı nakl ettim'],
+  ['Yeniden karşımıza çıkar', 'Tekrâr karşımıza çıkar'],
+  ['Sürekli yeniden yazılan', 'Mütemâdiyen yeni baştan tahrîr olunan'],
+  ['Ne kadar çok şey', 'Ne kadar çok şey'],
+]);
