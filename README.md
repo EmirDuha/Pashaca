@@ -1,34 +1,58 @@
+<div align="center">
+
+<img src="img/seal.png" width="120" alt="Fesli ve bıyıklı Paşaca mührü">
+
 # Paşaca
 
-Günlük Türkçe cümleni yaz, Paşa ağzıyla okunsun.
+**Günlük Türkçe cümleni yaz, Paşa ağzıyla okunsun.**
 
-**[Siteyi aç → emirduha.github.io/Pashaca](https://emirduha.github.io/Pashaca/)**
+<a href="https://emirduha.github.io/Pashaca/"><img src="docs/open-site.svg" width="220" alt="Siteyi aç"></a>
 
-<p>
-  <img src="docs/card-landscape.png" height="300" alt="Yatay kart: Uyku galebe çalmaktadır lâkin daha vazîfem hitâm bulmadı.">
-  <img src="docs/card-portrait.png" height="300" alt="Aynı cümlenin dikey kartı">
-</p>
+<br>
+
+<img src="docs/card-landscape.png" height="280" alt="Yatay kart: Uyku galebe çalmaktadır lâkin daha vazîfem hitâm bulmadı."> <img src="docs/card-portrait.png" height="280" alt="Aynı cümlenin dikey kartı">
+
+</div>
+
+## Paşa nasıl söylerdi?
 
 | Sen | Paşa |
-|---|---|
-| Hastayım, bugün işe gidemeyeceğim. | Marîzim, bugün vazîfeye azîmet edemeyeceğim. |
-| Bana neden yalan söyledin? | Bendenize ne sebeble hilâf-ı hakîkat beyân ettin? |
-| Patronum yine izin vermedi. | Velînîmetim yine müsaade buyurmadı. |
-| Param yok, biraz bekler misin? | Akçem yoktur, bir mikdar intizâr eder misin? |
-| Seni bir saattir bekliyorum. | Zât-ı âlînize bir saattir intizâr etmekteyim. |
+|:--|:--|
+| Patronum yine izin vermedi. | *Velînîmetim yine müsaade buyurmadı.* |
+| Param yok, biraz bekler misin? | *Akçem yoktur, bir mikdar intizâr eder misin?* |
+| Bana neden yalan söyledin? | *Bendenize ne sebeble hilâf-ı hakîkat beyân ettin?* |
+| Seni bir saattir bekliyorum. | *Zât-ı âlînize bir saattir intizâr etmekteyim.* |
+| Kırmızı elbise giydim. | *Ahmer libâs iktisâ ettim.* |
+| Herkese mutlu yıllar! | *Cümle âlemin sene-i cedîdi mübârek olsun!* |
 
 > Gerçek Osmanlı Türkçesi değildir, eğlence içindir.
 
 ## Neler yapar
 
-- **Yazarken çevirir.** Ekleri ayırır, kelimeyi değiştirir, ekleri ünlü uyumuna göre yeniden takar.
-- **Paylaşmalık kart hazırlar.** Dikey (1080×1920) ya da yatay (1920×1080) PNG. Mühür ve altındaki Türkçe cümle isteğe bağlı.
-- **Link verir.** Linki açan kişi cümleni ve çevirisini görür.
-- **Yazdığını kimseye göndermez.** Çeviri tarayıcının içinde yapılır; linkteki cümle de adresin sunucuya gitmeyen `#` kısmında durur.
+- ✍️ **Yazarken çevirir.** Kelimeyi değiştirir, ekleri ünlü uyumuna göre yeniden takar.
+- 🖼️ **Paylaşmalık kart hazırlar.** Dikey (1080×1920) ya da yatay (1920×1080). Mühür ve Türkçe cümle isteğe bağlı.
+- 🔗 **Link verir.** Linki açan kişi cümleni ve çevirisini görür.
+- 🔒 **Yazdığını kimseye göndermez.** Çeviri tarayıcının içinde yapılır.
 
-## Bilgisayarında çalıştır
+## Nasıl çalışır
 
-Kurulacak paket yok. Site bir yerel sunucu ister, `index.html` çift tıklayınca çalışmaz:
+```mermaid
+flowchart LR
+  A["ödevimi"] -->|eklerini ayır| B["ödev + im + i"]
+  B -->|sözlükte bul| C["vazîfe + im + i"]
+  C -->|ekleri uydur| D["vazîfemi"]
+```
+
+Önce hazır kalıplara, sonra tek tek kelimelere bakılır. Birden çok anlama gelen kelimede çevresindeki kelimeler belirleyicidir; emin olunamazsa kelime olduğu gibi kalır.
+
+Sözlükte 1700'den fazla giriş var. Kaynaktan doğrulanan ve şüpheli kalan karşılıklar [ayrı bir listede](data/uncertain-words.md) tutulur.
+
+<details>
+<summary><b>Bilgisayarında çalıştır</b></summary>
+
+<br>
+
+Saf HTML, CSS ve JavaScript; kurulacak paket yok. Site bir yerel sunucu ister, `index.html` çift tıklayınca çalışmaz:
 
 ```sh
 python -m http.server 8137
@@ -43,22 +67,24 @@ npm test
 node test/try.js "Seni bir saattir bekliyorum"
 ```
 
-## Nasıl çalışır
+</details>
 
-1. Metin kelimelere bölünür. Önce en çok kelimeli kalıp, sonra en uzun kök aranır.
-2. Kelime kök ve eklerine ayrılır: `ödevim` → `ödev` + iyelik.
-3. Kökün karşılığı bulunur, aynı ekler ona takılır: `vazîfe` + iyelik → `vazîfem`.
-4. Birden çok anlama gelen kelimede çevredeki kelimelere bakılır. Emin olunamazsa kelime olduğu gibi kalır.
+<details>
+<summary><b>Dosyalar</b></summary>
+
+<br>
 
 | Dosya | Görevi |
-|---|---|
+|:--|:--|
 | [`js/engine.js`](js/engine.js) | Çeviri motoru |
 | [`js/suffixes.js`](js/suffixes.js) | Ekleri ayırma ve takma |
 | [`js/card.js`](js/card.js) | Paylaşım kartı |
 | [`js/app.js`](js/app.js) | Arayüz |
-| [`data/dictionary.json`](data/dictionary.json) | 1700'den fazla girişlik sözlük |
-| [`data/uncertain-words.md`](data/uncertain-words.md) | Şüpheli ve doğrulanmış karşılıklar |
+| [`data/dictionary.json`](data/dictionary.json) | Sözlük |
+| [`test/engine.test.js`](test/engine.test.js) | Testler |
+
+</details>
 
 ## Öneri ve hata bildirimi
 
-Yanlış çevrilen bir cümle mi gördün, eklenmesini istediğin bir kelime mi var? [Issue aç](https://github.com/EmirDuha/Pashaca/issues/new) ve yaz. Hata bildirirken yazdığın cümleyi ve çıkan çeviriyi de ekle.
+Yanlış çevrilen bir cümle mi gördün, eklenmesini istediğin bir kelime mi var? **[Issue aç](https://github.com/EmirDuha/Pashaca/issues/new)** ve yaz. Hata bildirirken yazdığın cümleyi ve çıkan çeviriyi de ekle.
