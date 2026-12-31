@@ -36,12 +36,7 @@
 
 ## Nasıl çalışır
 
-```mermaid
-flowchart LR
-  A["ödevimi"] -->|eklerini ayır| B["ödev + im + i"]
-  B -->|sözlükte bul| C["vazîfe + im + i"]
-  C -->|ekleri uydur| D["vazîfemi"]
-```
+<img src="docs/how-it-works.png" width="900" alt="ödevimi → eklerini ayır → ödev + im + i → sözlükte bul → vazîfe + im + i → ekleri uydur → vazîfemi">
 
 Önce hazır kalıplara, sonra tek tek kelimelere bakılır. Birden çok anlama gelen kelimede çevresindeki kelimeler belirleyicidir; emin olunamazsa kelime olduğu gibi kalır.
 
