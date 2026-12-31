@@ -314,6 +314,7 @@
     {"kok":"belediye başkan","tur":"isim","hedef":"şehremîn"},
     {"kok":"yeni yılın kutlu olsun","tur":"sabit","hedef":"sene-i cedîdeniz mübârek olsun"},
     {"kok":"yeni yılınız kutlu olsun","tur":"sabit","hedef":"sene-i cedîdeniz mübârek olsun"},
+    {"kok":"herkese mutlu yıllar","tur":"sabit","hedef":"cümle âlemin sene-i cedîdi mübârek olsun"},
     {"kok":"mutlu yıllar","tur":"sabit","hedef":"sene-i cedîdeniz mübârek olsun"},
     {"kok":"iyi bayramlar","tur":"sabit","hedef":"ıyd-i saîdiniz mübârek olsun"},
     {"kok":"yanlış anlama","tur":"sabit","hedef":"sû-i tefehhüm etme","kosul":{"cumleBasi":true},"siz":"sû-i tefehhüm etmeyin"},

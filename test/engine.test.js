@@ -280,6 +280,10 @@ dene('özel adlar ve insan nesne', [
   ['Canım tatlı çekti', 'Canım tatlı çekti'],
   ['Yemek tatlı', 'Taâm lezzetli'],
 ]);
+dene('yeni yıl', [
+  ['Herkese mutlu yıllar!', 'Cümle âlemin sene-i cedîdi mübârek olsun!'],
+  ['Mutlu yıllar!', 'Sene-i cedîdeniz mübârek olsun!'],
+]);
 dene('renkler', [
   ['Mavi gömlek aldım', 'Mâî gömlek ahz ettim'],
   ['Kırmızı elbise giydim', 'Ahmer libâs iktisâ ettim'],
