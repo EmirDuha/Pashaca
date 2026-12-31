@@ -1,5 +1,8 @@
-// Çeviriyi paylaşmalık PNG karta çizer. 1080 px genişlik; uzun metinde kart aşağı uzar.
-const G = 1080;
+// Çeviriyi paylaşmalık PNG karta çizer: dikey (hikâye) ya da yatay.
+const BOYUTLAR = {
+  dikey: { G: 1080, H: 1920, enBuyuk: 128 },
+  yatay: { G: 1920, H: 1080, enBuyuk: 120 },
+};
 const EVRAK = '"Old Standard TT", Georgia, serif';
 const ARAYUZ = '"Alegreya Sans", "Segoe UI", sans-serif';
 const RENK = { cuha: '#1d3b34', kagit: '#f1e8d2', kagitKoyu: '#e2d3b0', murekkep: '#2a2019', soluk: '#6a5a48', surh: '#962a1f', altin: '#a98338' };
@@ -42,7 +45,7 @@ function muhurBas(c, x, y) {
   c.restore();
 }
 
-export async function drawCard(asil, pasaca, muhurlu = true) {
+export async function drawCard(asil, pasaca, { muhurlu = true, boyut = 'dikey' } = {}) {
   // Yazı tipi inmezse Georgia ile devam et, kartı bekletme
   await Promise.race([
     Promise.allSettled([
@@ -55,20 +58,26 @@ export async function drawCard(asil, pasaca, muhurlu = true) {
 
   const tuval = document.createElement('canvas');
   const c = tuval.getContext('2d');
+  const { G, H, enBuyuk } = BOYUTLAR[boyut] ?? BOYUTLAR.dikey;
   const kenar = 136, en = G - 2 * kenar;
+  const altEn = muhurlu ? en - 170 : en; // mühre yer
+  const kelimeler = pasaca.split(/\s+/);
 
-  let boy = 92, ana;
+  // Yazı, karta sığana ve hiçbir kelime bölünmeyene kadar küçülür
+  let boy = enBuyuk, ana, alt, altYazi, anaBoy, altBoy;
   for (; ; boy -= 4) {
     c.font = `400 ${boy}px ${EVRAK}`;
     ana = satirlar(c, pasaca, en);
-    if (ana.length * boy * 1.35 <= 540 || boy <= 44) break;
+    const bolundu = kelimeler.some((x) => c.measureText(x).width > en);
+    anaBoy = ana.length * boy * 1.35;
+    altYazi = Math.round(Math.min(40, Math.max(26, boy * 0.6)));
+    c.font = `400 ${altYazi}px ${ARAYUZ}`;
+    alt = satirlar(c, asil, altEn);
+    altBoy = Math.max(alt.length * altYazi * 1.35, muhurlu ? 170 : 0);
+    if (boy <= 28 || (anaBoy + altBoy + 60 <= H - 260 && (!bolundu || boy <= 60))) break;
   }
-  const anaBoy = ana.length * boy * 1.35;
-  c.font = `400 34px ${ARAYUZ}`;
-  const altEn = muhurlu ? en - 170 : en; // mühre yer
-  const alt = satirlar(c, asil, altEn);
-  const altBoy = Math.max(alt.length * 46, muhurlu ? 170 : 0);
-  const Y = Math.round(Math.max(1080, 130 + anaBoy + 90 + altBoy + 130));
+  // En küçük yazıya da sığmayan metinde (çok satırlı) kart aşağı uzar
+  const Y = Math.round(Math.max(H, 130 + anaBoy + 60 + altBoy + 130));
 
   tuval.width = G;
   tuval.height = Y;
@@ -80,7 +89,7 @@ export async function drawCard(asil, pasaca, muhurlu = true) {
   c.fillStyle = RENK.kagit;
   c.fillRect(48, 48, G - 96, Y - 96);
   c.restore();
-  const isik = c.createRadialGradient(G / 2, Y / 2, G * 0.35, G / 2, Y / 2, Math.max(G, Y) * 0.75);
+  const isik = c.createRadialGradient(G / 2, Y / 2, Math.min(G, Y) * 0.35, G / 2, Y / 2, Math.max(G, Y) * 0.7);
   isik.addColorStop(0, RENK.kagit);
   isik.addColorStop(1, RENK.kagitKoyu);
   c.fillStyle = isik;
@@ -98,8 +107,8 @@ export async function drawCard(asil, pasaca, muhurlu = true) {
   ana.forEach((s, i) => c.fillText(s, kenar, anaUst + boy * (1 + i * 1.35)));
 
   c.fillStyle = RENK.soluk;
-  c.font = `400 34px ${ARAYUZ}`;
-  alt.forEach((s, i) => c.fillText(s, kenar, Y - 130 - (alt.length - 1 - i) * 46));
+  c.font = `400 ${altYazi}px ${ARAYUZ}`;
+  alt.forEach((s, i) => c.fillText(s, kenar, Y - 130 - (alt.length - 1 - i) * altYazi * 1.35));
 
   if (muhurlu) muhurBas(c, G - kenar - 62, Y - 130 - 78);
 

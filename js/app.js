@@ -82,12 +82,13 @@ $('share').addEventListener('click', async () => {
 $('card').addEventListener('click', async () => {
   const d = $('card');
   d.disabled = true;
+  const boyut = seciliBoyut();
   bildir('Kart hazırlanıyor…', true);
   try {
-    const blob = await drawCard(girdi.value.trim(), cikti.textContent, !$('seal').hidden);
+    const blob = await drawCard(girdi.value.trim(), cikti.textContent, { muhurlu: !$('seal').hidden, boyut });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'pasaca.png';
+    a.download = `pasaca-${boyut}.png`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     bildir('Kart indirildi.');
@@ -108,6 +109,17 @@ $('seal-toggle').addEventListener('click', () => {
   try { localStorage.setItem('muhur', goster ? 'var' : 'yok'); } catch { /* depolama kapalı */ }
 });
 try { muhurGoster(localStorage.getItem('muhur') !== 'yok'); } catch { /* depolama kapalı */ }
+
+// Kart boyutu da hatırlanır.
+const boyutlar = [...document.querySelectorAll('input[name="card-size"]')];
+const seciliBoyut = () => boyutlar.find((b) => b.checked)?.value ?? 'dikey';
+for (const b of boyutlar) {
+  b.addEventListener('change', () => { try { localStorage.setItem('kart', b.value); } catch { /* depolama kapalı */ } });
+}
+try {
+  const kayitli = boyutlar.find((b) => b.value === localStorage.getItem('kart'));
+  if (kayitli) kayitli.checked = true;
+} catch { /* depolama kapalı */ }
 
 $('clear').addEventListener('click', () => { yaz(''); girdi.focus(); });
 girdi.addEventListener('input', yenile);

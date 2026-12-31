@@ -75,6 +75,15 @@ output:empty::before { content: attr(data-empty); color: var(--murekkep-soluk); 
 .actions button { min-height: 3rem; padding: 0 1rem; border: 1px solid #cfd8c880; border-radius: 2px; background: transparent; color: var(--kagit); font: 700 1.0625rem var(--arayuz); cursor: pointer; }
 .actions .primary { grid-column: 1 / -1; background: var(--kagit); border-color: var(--kagit); color: var(--murekkep); }
 .actions button:disabled { opacity: .5; cursor: default; }
+.sizes { display: flex; align-items: center; gap: .5rem; margin: .75rem 0 0; padding: 0; border: 0; }
+.sizes legend { float: left; margin-right: .25rem; padding: 0; color: #cfd8c8; }
+.sizes label { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .875rem; border: 1px solid #cfd8c880; border-radius: 2px; font-weight: 500; cursor: pointer; }
+.sizes input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.sizes i { border: 2px solid currentColor; border-radius: 1px; }
+.sizes .tall { width: .75rem; height: 1.25rem; }
+.sizes .wide { width: 1.25rem; height: .75rem; }
+.sizes label:has(:checked) { background: var(--kagit); border-color: var(--kagit); color: var(--murekkep); }
+.sizes label:has(:focus-visible) { outline: 3px solid #d9b565; outline-offset: 2px; }
 #status { min-height: 1.5rem; margin-top: .5rem; overflow-wrap: anywhere; }
 
 .examples { margin-top: 1rem; }
@@ -83,10 +92,11 @@ output:empty::before { content: attr(data-empty); color: var(--murekkep-soluk); 
 .examples li + li { border-top: 1px solid #cfd8c833; }
 .examples button { width: 100%; min-height: 2.875rem; padding: .5rem 0; border: 0; background: none; color: inherit; font: 400 1.125rem/1.35 var(--arayuz); text-align: left; cursor: pointer; }
 footer { margin-top: auto; padding-top: 1.5rem; font-size: .9375rem; color: #cfd8c8; }
+.github { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .75rem; padding: 0 1rem; border: 1px solid #cfd8c880; border-radius: 2px; color: var(--kagit); font: 700 1.0625rem var(--arayuz); text-decoration: none; }
 
-button:focus-visible { outline: 3px solid #d9b565; outline-offset: 2px; }
+button:focus-visible, .github:focus-visible { outline: 3px solid #d9b565; outline-offset: 2px; }
 @media (hover: hover) {
-  .actions button:not(:disabled):hover { border-color: var(--kagit); background: #ffffff1a; }
+  .actions button:not(:disabled):hover, .github:hover { border-color: var(--kagit); background: #ffffff1a; }
   .actions .primary:not(:disabled):hover { background: #fff8e6; }
   .examples button:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
