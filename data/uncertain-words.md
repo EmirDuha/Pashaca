@@ -92,3 +92,7 @@ Aşağıdakiler 30 Aralık 2026'da gözden geçirildi. Şiir diline yakın bulun
 | geç- (köprüden, yıllar) | mürûr et- | Doğru (Kubbealtı) |
 | otur- (bir şehirde) | ikāmet et- | Doğru (Kubbealtı); yalnızca kesme işaretli yer adından sonra |
 | mezun | me'zûn | Doğru (Kubbealtı) |
+| kırmızı / yeşil / sarı / beyaz / siyah | ahmer / ahdar / asfer / ebyaz / esved | Doğru (Kubbealtı) |
+| mavi / turuncu / lacivert / eflatun | mâî / nârencî / lâciverdî / eflâtûnî | Doğru (Kubbealtı) |
+| mor / pembe | benefşe / gülgûn | Doğru (Kubbealtı): menekşe rengi, gül rengi |
+| turkuaz / bordo / kahverengi / gri | fîrûze / güvez / fındıkî / gümüşî | Kelimeler doğru (Kubbealtı), renk tonu yakın: açık mâvi, mora çalan koyu kırmızı, fındık kabuğu, parlak gri |

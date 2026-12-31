@@ -280,3 +280,14 @@ dene('özel adlar ve insan nesne', [
   ['Canım tatlı çekti', 'Canım tatlı çekti'],
   ['Yemek tatlı', 'Taâm lezzetli'],
 ]);
+dene('renkler', [
+  ['Mavi gömlek aldım', 'Mâî gömlek ahz ettim'],
+  ['Kırmızı elbise giydim', 'Ahmer libâs iktisâ ettim'],
+  ['Araba siyah.', 'Araba esveddir.'],
+  ['Bu renk kırmızı mı?', 'Bu renk ahmer mi?'],
+  ['Sarıya boyadım', 'Asfere boyadım'],
+  ['Açık kırmızı elbise', 'Açık ahmer libâs'],
+  ['Beyaz eşya aldım', 'Beyaz eşya ahz ettim'],
+  ['Sarımsak yedim', 'Sarımsak tenâvül ettim'],
+  ['Bana sarıl', 'Bendenize sarıl'],
+]);
