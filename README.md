@@ -59,7 +59,15 @@ node test/try.js "Seni bir saattir bekliyorum"
 | [`data/dictionary.json`](data/dictionary.json) | 1700'den fazla girişlik sözlük |
 | [`data/uncertain-words.md`](data/uncertain-words.md) | Şüpheli ve doğrulanmış karşılıklar |
 
-## Sözlüğe kelime ekle
+## Katkıda bulun
+
+Yeni kelime ya da düzeltme önerebilirsin. Depoya doğrudan yazılamaz; öneriler pull request ile gelir:
+
+1. Depoyu fork'la.
+2. Kendi kopyanda kelimeyi ekle ve `npm test` çalıştır.
+3. Pull request gönder. Onaylanırsa siteye girer.
+
+### Sözlük girişi
 
 Her giriş `data/dictionary.json` içinde tek satırdır:
 
@@ -70,4 +78,3 @@ Her giriş `data/dictionary.json` içinde tek satırdır:
 - `tur`: `isim`, `sıfat`, `fiil` ya da ek almayan `sabit`.
 - Birden çok kelimeli deyimler `kaliplar`, tek kelimeler `kelimeler` listesine girer.
 - Karşılığı uydurma. [Kubbealtı Lugatı](https://www.lugatim.com) ya da [TDK](https://sozluk.gov.tr) gibi bir kaynaktan doğrula; emin değilsen `data/uncertain-words.md` dosyasına yaz.
-- Ekledikten sonra `npm test` çalıştır.
