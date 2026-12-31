@@ -30,19 +30,11 @@ function satirlar(c, metin, en) {
   return sonuc;
 }
 
-function muhurBas(c, x, y) {
-  c.save();
-  c.translate(x, y);
-  c.rotate(-0.16);
-  c.fillStyle = RENK.surh;
-  c.beginPath(); c.ellipse(0, 0, 70, 86, 0, 0, 7); c.fill();
-  c.strokeStyle = RENK.kagit; c.lineWidth = 2.5;
-  c.beginPath(); c.ellipse(0, 0, 61, 77, 0, 0, 7); c.stroke();
-  c.fillStyle = RENK.kagit;
-  c.font = `700 34px ${EVRAK}`;
-  c.textAlign = 'center';
-  c.fillText('Paşaca', 0, 11);
-  c.restore();
+async function muhurYukle() {
+  const resim = new Image();
+  resim.src = new URL('../img/seal.png', import.meta.url);
+  await resim.decode();
+  return resim;
 }
 
 export async function drawCard(asil, pasaca, { muhurlu = true, turkceli = true, boyut = 'dikey' } = {}) {
@@ -50,12 +42,12 @@ export async function drawCard(asil, pasaca, { muhurlu = true, turkceli = true, 
   await Promise.race([
     Promise.allSettled([
       document.fonts.load(`400 60px ${EVRAK}`, pasaca),
-      document.fonts.load(`700 60px ${EVRAK}`, 'Paşaca'),
       document.fonts.load(`400 34px ${ARAYUZ}`, asil),
     ]),
     new Promise((r) => setTimeout(r, 3000)),
   ]);
 
+  const muhur = muhurlu ? await muhurYukle() : null;
   const tuval = document.createElement('canvas');
   const c = tuval.getContext('2d');
   const { G, H, enBuyuk } = BOYUTLAR[boyut] ?? BOYUTLAR.dikey;
@@ -110,7 +102,10 @@ export async function drawCard(asil, pasaca, { muhurlu = true, turkceli = true, 
   c.font = `400 ${altYazi}px ${ARAYUZ}`;
   alt.forEach((s, i) => c.fillText(s, kenar, Y - 130 - (alt.length - 1 - i) * altYazi * 1.35));
 
-  if (muhurlu) muhurBas(c, G - kenar - 62, Y - 130 - 78);
+  if (muhur) {
+    const boyu = 180, eni = boyu * muhur.width / muhur.height;
+    c.drawImage(muhur, G - kenar + 12 - eni, Y - 118 - boyu, eni, boyu);
+  }
 
   return new Promise((tamam, hata) => tuval.toBlob((b) => (b ? tamam(b) : hata(new Error('PNG üretilemedi'))), 'image/png'));
 }
