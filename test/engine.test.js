@@ -258,3 +258,25 @@ dene('bağlama bakan fiiller', [
   ['Köprüden geçtim', 'Köprüden mürûr ettim'],
   ['Dersi geçtim', 'Dersi geçtim'],
 ]);
+dene('ayrılan al- ve ver- deyimleri', [
+  ['Önlemi hemen aldı', 'Tedbîri derhâl ittihâz etti'],
+  ['Önlemler alındı', 'Tedbîrler ittihâz olundu'],
+  ['Kararı müdür verdi', 'Karârı müdîr verdi'],
+  ["Eğitimi Ankara'da aldı", "Tahsîli Ankara'da gördü"],
+  ['Duşumu sabah aldım', 'Duşumu sabah aldım'],
+  ['Sözünü geri aldı', 'Sözünü geri aldı'],
+  ['Son kitabı bana verdi', 'Son kitâbı bendenize i\'tâ etti'],
+  ['Meyveyi bana ver', 'Meyveyi bendenize i\'tâ et'],
+  ['Kitabı müdür verdi', 'Kitâbı müdîr i\'tâ etti'],
+]);
+dene('özel adlar ve insan nesne', [
+  ["İzmir'e vardık", "İzmir'e muvâsalat ettik"],
+  ["Ali'nin bakış açısı", "Ali'nin nokta-i nazarı"],
+  ['Ahmet çok kaba', 'Ahmet gayet nâdândır'],
+  ['Kumaş çok kaba', 'Kumaş gayet kaba'],
+  ['Seni evden alırım', 'Zât-ı âlînizi hâneden alırım'],
+  ["Ahmet'i okuldan aldım", "Ahmet'i mektebden aldım"],
+  ['Komşunun arabasını aldım', 'Komşunun arabasını ahz ettim'],
+  ['Canım tatlı çekti', 'Canım tatlı çekti'],
+  ['Yemek tatlı', 'Taâm lezzetli'],
+]);

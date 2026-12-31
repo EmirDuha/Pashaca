@@ -29,6 +29,18 @@ const SEN_FIILI = /(yors[ae]?|m[ıiuü]şs|[ae]c[ae]ks|[ıiuüae]rs|m[ae]zs|m[ae
 const SEN_GECMIS = /[dt][ıiuü]n$/;
 const EMIR = 'kal aç yaz al dur otur tut ara çal çık'.split(' '); // karşılığı olmayan ya da iki anlamlı emirler
 const GECMIS_DEGIL = new Set(['kadın', 'altın', 'aydın', 'odun', 'satın', 'bütün', 'dün', 'üstün', 'metin', 'çetin']);
+// "önlemi hemen aldı": deyimin ismi ile fiili arasına girebilen kelimeler (isim yalınken yalnızca bunlar)
+const ARAYA_GIREN = new Set('hemen dün bugün yarın hiç henüz sonunda nihayet artık asla mutlaka çabucak hızlıca bile da de çok zor kolay yine hâlâ hala bana sana ona bize size onlara'.split(' '));
+const ULAC = /([ıiuü]p|[ae]r[ae]k|[ıiuü]nc[ae]|ken|m[ae]d[ae]n)$/; // bitirip, giderek: araya başka fiil girmiş
+// kelimeler ayrılınca düz anlam öne çıkar: "dersi dün aldım" ibret değil, "meyveyi bana ver" deyim değil
+const AYRILMAZ = new Set(['ders al', 'meyve ver']);
+const TATLI_FIILI = /^(ye|yi|çek|iste|yap|al|ısmarla|pişir|sipariş|söyle|ikram)/; // tatlı yedik, canım tatlı çekti
+const UNVAN = new Set(['hanım', 'bey', 'efendi', 'hoca', 'usta', 'abi', 'abla', 'teyze', 'amca', 'dayı', 'hala']);
+const ADLAR = new Set(`ahmet mehmet mustafa ali hüseyin hasan ibrahim ismail osman yusuf murat ömer ramazan halil süleyman abdullah
+  mahmut recep salih fatih kadir emre hakan serkan burak furkan enes kerem mert can cem kemal orhan selim tolga volkan uğur eren arda
+  fatma ayşe emine hatice zeynep elif meryem şerife zehra sultan hanife merve büşra kübra esra tuğba özlem selin ebru seda pınar
+  derya burcu gamze ceren irem ece melisa nur leyla sevgi aslı`.split(/\s+/));
+const AD_HALI = [['DAT', /^[yn]?[ae]$/], ['ABL', /^n?[dt][ae]n$/], ['LOC', /^n?[dt][ae]$/], ['GEN', /^n?[ıiuü]n$/], ['ACC', /^[yn]?[ıiuü]$/], ['INS', /^y?l[ae]$/]];
 const sonDar = (s) => { const u = darUnlu(s); return `${s}${u}z`; };
 
 const tamlayanGibi = (k) => TAMLAYAN.test(k) && !TAMLAYAN_DEGIL.has(k);
@@ -160,6 +172,22 @@ export function motorOlustur(sozluk) {
     }
     return -1;
   }
+  /** Hemen önceki kesme işaretli adın hâli: İzmir'e → DAT, Ali'nin → GEN */
+  function oncekiAdHali(p, i) {
+    if (!/^[ \t]+$/.test(p[i - 1]?.s ?? '') || !p[i - 2]?.ozel) return undefined;
+    const ek = kucuk(p[i - 2].s).match(/^\p{L}+['’](\p{L}+)$/u)?.[1];
+    return ek && AD_HALI.find(([, r]) => r.test(ek))?.[0];
+  }
+  /** komsu gibi, ama kesme işaretli adları atlar: eğitimi Ankara'da aldı */
+  function sonrakiKelime(p, i) {
+    for (let j = i + 1; p[j]; j++) {
+      if (p[j].kelime) return j;
+      if (p[j].ozel ? !/^\p{L}+['’]\p{L}+$/u.test(p[j].s) : NOKTA.test(p[j].s)) return -1;
+    }
+    return -1;
+  }
+  /** "müdür" hem isim hem soru eki: "kararı müdür verdi" ile "gördüğü müdür?" ayrımı ünlü uyumundan */
+  const soruMu = (p, i) => SORU.test(p[i].k) && (p[i].k !== 'müdür' || darUnlu(p[komsu(p, i, -1)]?.k ?? 'a') === 'ü');
   const kelimeTuru = (k) => {
     if (!k || dokunma.has(k)) return undefined;
     for (const g of dizin.get(k[0]) ?? []) {
@@ -208,7 +236,27 @@ export function motorOlustur(sozluk) {
     if (sk && !BAGLAC.has(sk) && !SORU.test(sk) && !/^ol(d|u|m|a)/.test(sk)) return false;
     let o = komsu(p, i, -1);
     while (o !== -1 && (PEKISTIREN.has(p[o].k) && p[o].k !== 'o' || ARADA.has(p[o].k))) o = komsu(p, o, -1);
-    return o !== -1 && (ZAMIR.has(p[o].k) || insanMi(p[o].k));
+    return o !== -1 && (ZAMIR.has(p[o].k) || insanMi(p[o].k) || kisiAdi(p[o]));
+  }
+  // "Can" ad, "can" değil: büyük harf şart
+  const kisiAdi = (x) => x.s[0] !== kucuk(x.s[0]) && (ADLAR.has(x.k) || UNVAN.has(x.k));
+
+  /** al- fiilinin nesnesi insan mı? (seni evden alırım: ahz etmek tutuklamak gibi durur) */
+  function nesneInsan(p, i) {
+    for (let x = i - 1; x >= 0; x--) {
+      const { kelime, ozel, s, k, hal } = p[x];
+      if (ozel) {
+        const [ad, ek] = kucuk(s).split(/['’]/);
+        if (ek && AD_HALI[4][1].test(ek)) return ADLAR.has(ad);
+      } else if (!kelime) {
+        if (NOKTA.test(s)) return false;
+      } else {
+        if (/^(beni|seni|bizi|sizi)$/.test(k)) return true;
+        if (sozluk.insanlar.some((y) => coz(k, y, oz(y), 'isim').some((a) => a.at(-1) === 'ACC'))) return true;
+        if (BAGLAC.has(k) || hal === 'ACC' || (hal === undefined && /[ıiuü]$/.test(k) && !NESNE_DEGIL.has(k))) return false;
+      }
+    }
+    return false;
   }
 
   const HAL_EKI = { DAT: /[ae]$/, ABL: /[dt][ae]n$/ };
@@ -227,15 +275,17 @@ export function motorOlustur(sozluk) {
     if (k.sonraki && !k.sonraki.includes(kelimeTuru(p[sonra]?.k))) return false;
     if (k.sonrakiDegil?.includes(p[sonra]?.k)) return false;
     if (k.onceki && !k.onceki.some((x) => p[once]?.k.startsWith(x))) return false;
-    if (k.oncekiHal && !halde(p[once], k.oncekiHal)) return false;
+    const adHali = oncekiAdHali(p, i); // İzmir'e vardık
+    if (k.oncekiHal && !halde(p[once], k.oncekiHal) && adHali !== k.oncekiHal) return false;
     // ağırlığı taşı-, taşıdığı ağırlık: nesne fiilin yanında, önde ya da arkada
     if (k.yaninda && !k.yaninda.some((x) => p[once]?.k.startsWith(x) || p[sonra]?.k.startsWith(x))) return false;
     // "bitene değil, sürene": karşıtlık kuran değil'e -dir gelmez; "hazır değil, …" yüklemdir
     if (k.yuklem && /^\s*,/.test(p[j + 1]?.s ?? '') && kelimeTuru(p[once]?.k) !== 'sıfat') return false;
     if (k.insan && !insanIcin(p, i, j, a)) return false;
-    if (k.oncekiHalDegil && halde(p[once], k.oncekiHalDegil)) return false;
+    if (k.oncekiHalDegil && (halde(p[once], k.oncekiHalDegil) || adHali === k.oncekiHalDegil)) return false;
     // "100 puan" → "yüz numara" olmasın
     if (k.sayidanSonraDegil && (/\d\s*$/.test(p[i - 1]?.s ?? '') || SAYI.has(p[once]?.k))) return false;
+    if (k.nesnesiz && adHali === 'ACC' && !yonelmeIster(p, i - 2)) return false; // Ali'yi bekle- → Ali'ye intizâr et-
     if (k.nesnesiz && once !== -1 && p[once].hal !== 'DAT') {
       const o = p[once].k;
       if (NESNE.has(o) || p[once].hal === 'ACC' || (p[once].hal === undefined && /[ıiuü]$/.test(o))) return false;
@@ -259,7 +309,7 @@ export function motorOlustur(sozluk) {
     const fiilVar = sonrakiler.some((k) => kelimeTuru(k) === 'fiil');
     const ilkFiil = sonrakiler.find((k) => kelimeTuru(k) === 'fiil');
     const gecissiz = ilkFiil && (/^(var|yok)([dms]|$)/.test(ilkFiil) || gecissizMi(ilkFiil));
-    const tamlayanVar = onceki && (onceki.hal === 'GEN' || onceki.yalinIsim || onceki.k === 'kendi'
+    const tamlayanVar = oncekiAdHali(p, i) === 'GEN' || onceki && (onceki.hal === 'GEN' || onceki.yalinIsim || onceki.k === 'kendi'
       || (onceki.hal === undefined && tamlayanGibi(onceki.k) && !senin));
     const tamlananVar = sonrakiler.slice(0, 3).some((k) => TAMLANAN.test(k) && !SORU.test(k) && (ORTAC.test(k) || kelimeTuru(k) !== 'fiil'));
     p[j].tamlananVar = tamlananVar;
@@ -308,9 +358,58 @@ export function motorOlustur(sozluk) {
   /** "koşa koşa", "güle güle": yalın -a/-e yalnızca ikilemede fiil sayılır ("yaka", "kaça" değil) */
   const ikileme = (p, i, j) => p[komsu(p, i, -1)]?.k === p[j].k || p[komsu(p, j, 1)]?.k === p[j].k;
 
+  /** al- ve ver- deyimleri, isimlerine göre: önlem → [önlem al, önlem alın] */
+  const ayrilanlar = new Map();
+  for (const g of girdiler) {
+    if (g.n !== 2 || g.tur !== 'fiil' || !/^(al|alın|ver|veril)$/.test(g.son) || AYRILMAZ.has(g.kok)) continue;
+    if (!ayrilanlar.has(g.kelimeler[0])) ayrilanlar.set(g.kelimeler[0], []);
+    ayrilanlar.get(g.kelimeler[0]).push(g);
+  }
+  const tekKelime = (kok, tur, hedef) => ({ kok, son: kok, tur, hedef, n: 1 });
+
+  /**
+   * İsmi ek almış ya da fiilinden ayrılmış deyim: önlemi hemen aldı → tedbîri derhâl ittihâz etti.
+   * Karşılığı bölünemiyorsa (nefes al → teneffüs et) fiil olduğu gibi kalır, "ahz et" olmaz.
+   * İsmin eşleşmesini döndürür, fiili p[..].ayrik ile işaretler.
+   */
+  function ayrikDeyim(p, i) {
+    for (const [isim, deyimler] of ayrilanlar) {
+      if (!p[i].k.startsWith(isim.slice(0, 2))) continue;
+      const cozumler = coz(p[i].k, isim, oz(isim), 'isim');
+      if (!cozumler.length) continue;
+      const nesne = cozumler.filter((a) => a.at(-1) === 'ACC');
+      const yalin = cozumler.filter((a) => !a.length || (a.length === 1 && a[0] === 'PL'));
+      if (!nesne.length && !yalin.length) continue;
+      for (let j = sonrakiKelime(p, i), ara = 0; j !== -1 && ara < 5; j = sonrakiKelime(p, j), ara++) {
+        const { k } = p[j];
+        const uyan = deyimler.map((g) => ({ g, a: cozumle(k, g) })).filter((x) => x.a.length);
+        // nesne varsa etken (kararı alın: emir), yoksa edilgen (kararlar alındı)
+        const edilgenMi = (x) => /^(alın|veril)$/.test(x.g.son);
+        const u = uyan.find((x) => edilgenMi(x) === !nesne.length) ?? (nesne.length ? undefined : uyan[0]);
+        if (u) {
+          if (!ara && !nesne.length && !yalin[0].length) return null; // bitişik: olağan kalıp
+          if (esle(p, i)?.g.n > 1) return null;
+          for (let x = i + 1; x < j; x++) if (p[x].kelime && esle(p, x)?.j >= j) return null; // sözünü geri aldı
+          const { g } = u;
+          const [ilk, ...kalan] = g.hedef.split(' ');
+          const bolunur = !ilk.includes('-') && ilk !== isim && kalan.length && !/^(et|ol|olun|ettir|ettiril)$/.test(kalan[0]);
+          const fiil = tekKelime(g.son, 'fiil', bolunur || ilk === isim ? kalan.join(' ') : g.son);
+          p[j].ayrik = { g: fiil, j, a: sec(u.a, fiil, p, j, j) };
+          if (!bolunur) return null;
+          const ad = tekKelime(isim, 'isim', ilk);
+          return { g: ad, j: i, a: sec(nesne.length ? nesne : yalin, ad, p, i, i) };
+        }
+        if (BAGLAC.has(k) || ULAC.test(k)) break;
+        if (nesne.length ? kelimeTuru(k) === 'fiil' : !ARAYA_GIREN.has(k)) break;
+      }
+    }
+    return null;
+  }
+
   /** i. kelimeden başlayan en uzun eşleşme */
   function esle(p, i) {
-    const k = p[i].k;
+    const { k, ayrik } = p[i];
+    if (ayrik) return ayrik;
     for (const g of [...(dizin.get(k) ?? []).filter((x) => x.n > 1), ...(dizin.get(k[0]) ?? []).filter((x) => x.n === 1)]) {
       let j = i, uydu = true;
       for (let t = 1; t < g.n; t++) {
@@ -325,8 +424,10 @@ export function motorOlustur(sozluk) {
       if (!analizler.length || (g.n === 1 && !sestesUygun(k, g))) continue;
       const secilebilir = analizler.filter((x) => x.at(-1) !== 'OPT' || ikileme(p, i, j));
       if (!secilebilir.length) continue;
+      if (k === 'tatlı' && g.n === 1 && TATLI_FIILI.test(p[komsu(p, i, 1)]?.k)) return null; // yiyecek, "lezzetli" değil
       const a = sec(secilebilir, g, p, i, j);
-      if (kosulUygun(g, p, i, j, a)) return { g, j, a };
+      if (!kosulUygun(g, p, i, j, a)) continue;
+      return { g: g.n === 1 && g.kok === 'al' && g.tur === 'fiil' && nesneInsan(p, i) ? tekKelime('al', 'fiil', 'al') : g, j, a };
     }
     return null;
   }
@@ -405,14 +506,14 @@ export function motorOlustur(sozluk) {
         if (!degisti) { cikti += harfDuzeni(p[i].s, p[i].k); continue; }
       }
       // mı/mi ve da/de değişen kelimenin yeni ünlüsüne uyar
-      if (degisti && (SORU.test(p[i].k) || /^d[ae]$/.test(p[i].k))) {
+      if (degisti && (soruMu(p, i) || /^d[ae]$/.test(p[i].k))) {
         const u = darUnlu(degisti.son, degisti.ince);
         const yeni = p[i].k.replace(/[ıiuü]/g, u).replace(/[ae]/g, 'ıu'.includes(u) ? 'a' : 'e');
         cikti += harfDuzeni(p[i].s, yeni);
         degisti = SORU.test(p[i].k) ? { son: yeni } : null;
         continue;
       }
-      const e = esle(p, i);
+      const e = ayrikDeyim(p, i) ?? esle(p, i);
       if (!e) {
         const yeni = cevrilmeyen(p, i, siz);
         cikti += yeni === null || yeni === p[i].k ? p[i].s : harfDuzeni(p[i].s, yeni);
@@ -423,11 +524,11 @@ export function motorOlustur(sozluk) {
       const { g, j } = e;
       let ekler = e.a;
       const sonraki = komsu(p, j, 1);
-      const soru = sonraki !== -1 && SORU.test(p[sonraki].k) ? p[sonraki].k : '';
+      const soru = sonraki !== -1 && soruMu(p, sonraki) ? p[sonraki].k : '';
       // "bakış açısı" → nokta-i nazar: tamlamanın kendi iyelik eki düşer, "onun bakış açısı"nda kalır
       if (g.izafet && ekler[0] === 'P3') {
         const o = p[komsu(p, i, -1)];
-        if (!(o && (o.hal === 'GEN' || (o.hal === undefined && tamlayanGibi(o.k))))) ekler = ekler.slice(1);
+        if (!(o && (o.hal === 'GEN' || (o.hal === undefined && tamlayanGibi(o.k)))) && oncekiAdHali(p, i) !== 'GEN') ekler = ekler.slice(1);
       }
       ekler = cekimle(ekler, g, p, i, j, siz);
       p[j].hal = halBul(ekler);
