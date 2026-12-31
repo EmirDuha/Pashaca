@@ -82,10 +82,11 @@ $('share').addEventListener('click', async () => {
 $('card').addEventListener('click', async () => {
   const d = $('card');
   d.disabled = true;
-  const boyut = seciliBoyut();
+  const boyut = secili('card-size');
+  const turkceli = secili('card-source') === 'var';
   bildir('Kart hazırlanıyor…', true);
   try {
-    const blob = await drawCard(girdi.value.trim(), cikti.textContent, { muhurlu: !$('seal').hidden, boyut });
+    const blob = await drawCard(girdi.value.trim(), cikti.textContent, { muhurlu: !$('seal').hidden, turkceli, boyut });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `pasaca-${boyut}.png`;
@@ -110,16 +111,18 @@ $('seal-toggle').addEventListener('click', () => {
 });
 try { muhurGoster(localStorage.getItem('muhur') !== 'yok'); } catch { /* depolama kapalı */ }
 
-// Kart boyutu da hatırlanır.
-const boyutlar = [...document.querySelectorAll('input[name="card-size"]')];
-const seciliBoyut = () => boyutlar.find((b) => b.checked)?.value ?? 'dikey';
-for (const b of boyutlar) {
-  b.addEventListener('change', () => { try { localStorage.setItem('kart', b.value); } catch { /* depolama kapalı */ } });
+// Kart seçimleri de hatırlanır: boyut ve Türkçe cümlenin yazılıp yazılmayacağı.
+const secili = (ad) => document.querySelector(`input[name="${ad}"]:checked`).value;
+for (const [ad, anahtar] of [['card-size', 'kart'], ['card-source', 'kart-turkce']]) {
+  const secenekler = [...document.querySelectorAll(`input[name="${ad}"]`)];
+  for (const s of secenekler) {
+    s.addEventListener('change', () => { try { localStorage.setItem(anahtar, s.value); } catch { /* depolama kapalı */ } });
+  }
+  try {
+    const kayitli = secenekler.find((s) => s.value === localStorage.getItem(anahtar));
+    if (kayitli) kayitli.checked = true;
+  } catch { /* depolama kapalı */ }
 }
-try {
-  const kayitli = boyutlar.find((b) => b.value === localStorage.getItem('kart'));
-  if (kayitli) kayitli.checked = true;
-} catch { /* depolama kapalı */ }
 
 $('clear').addEventListener('click', () => { yaz(''); girdi.focus(); });
 girdi.addEventListener('input', yenile);

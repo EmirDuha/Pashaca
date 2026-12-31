@@ -45,7 +45,7 @@ function muhurBas(c, x, y) {
   c.restore();
 }
 
-export async function drawCard(asil, pasaca, { muhurlu = true, boyut = 'dikey' } = {}) {
+export async function drawCard(asil, pasaca, { muhurlu = true, turkceli = true, boyut = 'dikey' } = {}) {
   // Yazı tipi inmezse Georgia ile devam et, kartı bekletme
   await Promise.race([
     Promise.allSettled([
@@ -72,7 +72,7 @@ export async function drawCard(asil, pasaca, { muhurlu = true, boyut = 'dikey' }
     anaBoy = ana.length * boy * 1.35;
     altYazi = Math.round(Math.min(40, Math.max(26, boy * 0.6)));
     c.font = `400 ${altYazi}px ${ARAYUZ}`;
-    alt = satirlar(c, asil, altEn);
+    alt = turkceli ? satirlar(c, asil, altEn) : [];
     altBoy = Math.max(alt.length * altYazi * 1.35, muhurlu ? 170 : 0);
     if (boy <= 28 || (anaBoy + altBoy + 60 <= H - 260 && (!bolundu || boy <= 60))) break;
   }
@@ -100,7 +100,7 @@ export async function drawCard(asil, pasaca, { muhurlu = true, boyut = 'dikey' }
   c.strokeRect(86, 86, G - 172, Y - 172);
 
   c.textBaseline = 'alphabetic';
-  const altUst = Y - 130 - altBoy;
+  const altUst = Y - 130 - altBoy + (altBoy ? 0 : 60); // altı boşsa yazı tam ortalanır
   c.fillStyle = RENK.murekkep;
   c.font = `400 ${boy}px ${EVRAK}`;
   const anaUst = 130 + Math.max(0, (altUst - 60 - 130 - anaBoy) / 2);

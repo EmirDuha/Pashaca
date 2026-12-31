@@ -22,7 +22,7 @@ Günlük Türkçe cümleni yaz, Paşa ağzıyla okunsun.
 ## Neler yapar
 
 - **Yazarken çevirir.** Ekleri ayırır, kelimeyi değiştirir, ekleri ünlü uyumuna göre yeniden takar.
-- **Paylaşmalık kart hazırlar.** Dikey (1080×1920) ya da yatay (1920×1080) PNG. Mühür isteğe bağlı.
+- **Paylaşmalık kart hazırlar.** Dikey (1080×1920) ya da yatay (1920×1080) PNG. Mühür ve altındaki Türkçe cümle isteğe bağlı.
 - **Link verir.** Linki açan kişi cümleni ve çevirisini görür.
 - **Yazdığını kimseye göndermez.** Çeviri tarayıcının içinde yapılır; linkteki cümle de adresin sunucuya gitmeyen `#` kısmında durur.
 
